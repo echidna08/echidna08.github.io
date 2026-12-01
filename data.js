@@ -41,6 +41,8 @@ const SITE = {
     { image: "images/clipscope-1.webp", project: "clipscope", label: "echidna08.github.io/clipscope-demo" },
     { image: "images/kanew-2.webp", project: "kanew", label: "Kanew.exe", fit: "contain", bg: "#fff" },
     { image: "images/reclip-1.png", project: "reclip", label: "ReClip", fit: "contain", bg: "#121212" },
+    { image: "images/miyaplayer-2.png", project: "miyaplayer", label: "MiyaPlayer", fit: "contain", bg: "#0e0f12" },
+    { image: "images/miyarec-2.png", project: "miyarec", label: "miyaRec", fit: "contain", bg: "#151517" },
     { image: "images/ruin-arena.jpg", project: "trace-of-ruin", label: "TRACE OF RUIN · Unity" },
   ],
 
