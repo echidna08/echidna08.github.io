@@ -87,7 +87,7 @@
     const intro = pr.intro.map((l) => esc(l).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")).join("<br>");
     const slides = SITE.hero.map((h, i) => {
       const p = P[pIndex(h.project)];
-      return { img: h.image || p?.image || placeholder(p ? pIndex(p.id) : i, "", 1600, 700), p };
+      return { img: h.image || p?.image || placeholder(p ? pIndex(p.id) : i, "", 1600, 700), p, label: h.label || p?.title || "", fit: h.fit, bg: h.bg };
     });
     const timeline = SITE.timeline
       .map(
@@ -102,16 +102,34 @@
 
     app.innerHTML = `<div class="page">
       <section class="hero">
-        ${slides
-          .map(
-            (s, i) => `<a class="hero__slide${i === 0 ? " is-on" : ""}" ${s.p ? `href="#/projects/${s.p.id}"` : ""}
-              style="background-image:url('${s.img}')">
-              ${s.p ? `<span class="hero__cap"><strong>${esc(s.p.title)}</strong><em>${esc(s.p.summary)}</em></span>` : ""}</a>`
-          )
-          .join("")}
-        <button class="hero__arrow hero__arrow--prev" aria-label="이전">&#8249;</button>
-        <button class="hero__arrow hero__arrow--next" aria-label="다음">&#8250;</button>
-        <div class="hero__dots">${slides.map((_, i) => `<button aria-label="${i + 1}번" class="${i === 0 ? "is-on" : ""}"></button>`).join("")}</div>
+        <div class="hero__inner">
+          <div class="hero__text">
+            <p class="hero__count"><span>Featured</span> <b>01</b> / ${String(slides.length).padStart(2, "0")}</p>
+            <div class="hero__caps">${slides
+              .map(
+                (s, i) => `<div class="hero__cap${i === 0 ? " is-on" : ""}"${i === 0 ? "" : " aria-hidden=\"true\""}>
+                  ${s.p ? `<strong>${esc(s.p.title)}</strong><em>${esc(s.p.summary)}</em>
+                  <span class="hero__meta">${esc(s.p.category)} · ${esc(s.p.period)}</span>
+                  <a class="hero__more" href="#/projects/${s.p.id}"${i === 0 ? "" : " tabindex=\"-1\""}>자세히 보기 <span aria-hidden="true">→</span></a>` : ""}
+                </div>`
+              )
+              .join("")}</div>
+            <div class="hero__ctrl">
+              <button class="hero__arrow hero__arrow--prev" aria-label="이전">&#8249;</button>
+              <div class="hero__dots">${slides.map((_, i) => `<button aria-label="${i + 1}번" class="${i === 0 ? "is-on" : ""}"></button>`).join("")}</div>
+              <button class="hero__arrow hero__arrow--next" aria-label="다음">&#8250;</button>
+            </div>
+          </div>
+          <div class="hero__frame">
+            <div class="hero__bar" aria-hidden="true"><i></i><i></i><i></i><span class="hero__url">${esc(slides[0].label)}</span></div>
+            <div class="hero__screen">${slides
+              .map(
+                (s, i) => `<a class="hero__slide${i === 0 ? " is-on" : ""}${s.fit === "contain" ? " is-contain" : ""}" ${s.p ? `href="#/projects/${s.p.id}"` : ""} tabindex="-1"${s.bg ? ` style="background:${esc(s.bg)}"` : ""}>
+                  <img src="${s.img}" alt="${s.p ? esc(s.p.title) + " 화면" : ""}"${i === 0 ? "" : ' loading="lazy"'} /></a>`
+              )
+              .join("")}</div>
+          </div>
+        </div>
       </section>
       <section class="about">
         <div class="profile">
@@ -129,13 +147,23 @@
       </section></div>`;
 
     const els = [...app.querySelectorAll(".hero__slide")];
+    const caps = [...app.querySelectorAll(".hero__cap")];
     const dots = [...app.querySelectorAll(".hero__dots button")];
+    const url = $(".hero__url", app), count = $(".hero__count b", app);
     let cur = 0;
     const restart = () => { clearInterval(heroTimer); heroTimer = setInterval(() => go(cur + 1), 5000); };
+    const show = (i, on) => {
+      [els[i], caps[i], dots[i]].forEach((el) => el.classList.toggle("is-on", on));
+      caps[i].toggleAttribute("aria-hidden", !on);
+      const more = caps[i].querySelector(".hero__more");
+      if (more) on ? more.removeAttribute("tabindex") : more.setAttribute("tabindex", "-1");
+    };
     const go = (n) => {
-      els[cur].classList.remove("is-on"); dots[cur].classList.remove("is-on");
+      show(cur, false);
       cur = (n + els.length) % els.length;
-      els[cur].classList.add("is-on"); dots[cur].classList.add("is-on");
+      show(cur, true);
+      url.textContent = slides[cur].label;
+      count.textContent = String(cur + 1).padStart(2, "0");
       restart();
     };
     $(".hero__arrow--prev", app).onclick = () => go(cur - 1);

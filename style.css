@@ -55,34 +55,62 @@ main { padding-top: var(--header-h); min-height: 70vh; }
 @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* ---------- 메인 배너 ---------- */
-.hero { position: relative; overflow: hidden; height: min(46vw, 620px); min-height: 260px; background: #111; }
-.hero__slide {
-  position: absolute; inset: 0; background-size: cover; background-position: center top;
-  opacity: 0; transform: scale(1.04); pointer-events: none;
-  transition: opacity 1s ease, transform 6s ease;
+/* 프로젝트 화면을 "창" 안에 넣어서 사이트 헤더·내비와 섞이지 않게 한다 */
+.hero { background: #16161b; color: #fff; border-bottom: 1px solid #000; }
+.hero__inner {
+  max-width: var(--max); margin: 0 auto; padding: 56px 20px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 48px; align-items: center;
 }
-.hero__slide.is-on { opacity: 1; transform: scale(1); pointer-events: auto; }
-/* 화면 캡처처럼 글자가 많은 이미지 위에서도 읽히도록 어두운 상자 안에 둔다 */
+.hero__text { display: flex; flex-direction: column; gap: 28px; }
+.hero__count { margin: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; color: rgba(255,255,255,.5); }
+.hero__count span { color: var(--accent); text-transform: uppercase; }
+.hero__count b { color: #fff; font-weight: 500; }
+.hero__caps { display: grid; }
 .hero__cap {
-  position: absolute; bottom: 40px; left: max(20px, calc((100% - var(--max)) / 2 + 20px));
-  max-width: min(520px, calc(100% - 40px));
-  padding: 16px 22px 18px;
-  background: rgba(17, 17, 20, .82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  color: #fff; display: flex; flex-direction: column; gap: 4px;
+  grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  opacity: 0; transform: translateY(8px); visibility: hidden;
+  transition: opacity .6s ease, transform .6s ease, visibility 0s linear .6s;
 }
-.hero__cap strong { font-family: var(--font-en); font-weight: 600; font-size: clamp(22px, 3vw, 34px); letter-spacing: .03em; }
-.hero__cap em { font-style: normal; font-family: var(--font-ko); font-size: 14px; opacity: .85; }
+.hero__cap.is-on { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+.hero__cap strong { font-family: var(--font-en); font-weight: 600; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; letter-spacing: .02em; }
+.hero__cap em { font-style: normal; font-family: var(--font-ko); font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.78); text-wrap: pretty; }
+.hero__meta { font-family: var(--font-mono); font-size: 12px; color: rgba(255,255,255,.45); }
+.hero__more {
+  margin-top: 8px; font-family: var(--font-ko); font-size: 14px; color: #fff;
+  padding: 9px 16px; border: 1px solid rgba(255,255,255,.35); transition: background .2s, border-color .2s, color .2s;
+}
+.hero__more span { display: inline-block; transition: transform .2s; }
+.hero__more:hover { background: #fff; border-color: #fff; color: #16161b; }
+.hero__more:hover span { transform: translateX(3px); }
+.hero__more:focus-visible, .hero__arrow:focus-visible, .hero__dots button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.hero__ctrl { display: flex; align-items: center; gap: 14px; }
 .hero__arrow {
-  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
-  background: none; border: 0; color: #fff; font-size: 46px; font-weight: 200; line-height: 1;
-  padding: 10px 20px; opacity: .7; transition: opacity .2s; text-shadow: 0 1px 6px rgba(0,0,0,.35);
+  width: 36px; height: 36px; display: grid; place-items: center; padding: 0 0 3px;
+  background: none; border: 1px solid rgba(255,255,255,.3); color: #fff; font-size: 22px; line-height: 1;
+  transition: border-color .2s, background .2s;
 }
-.hero__arrow:hover { opacity: 1; }
-.hero__arrow--prev { left: 12px; }
-.hero__arrow--next { right: 12px; }
-.hero__dots { position: absolute; bottom: 18px; right: max(20px, calc((100% - var(--max)) / 2 + 20px)); display: flex; gap: 8px; z-index: 2; }
-.hero__dots button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.45); }
-.hero__dots button.is-on { background: #fff; }
+.hero__arrow:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+.hero__dots { display: flex; gap: 8px; }
+.hero__dots button { width: 22px; height: 3px; padding: 0; border: 0; background: rgba(255,255,255,.25); transition: background .2s, width .3s; }
+.hero__dots button.is-on { width: 36px; background: var(--accent); }
+
+.hero__frame {
+  border-radius: 10px; overflow: hidden; background: #0d0d10;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 24px 60px rgba(0,0,0,.5);
+}
+.hero__bar { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #26262d; }
+.hero__bar i { width: 10px; height: 10px; border-radius: 50%; background: #4a4a54; }
+.hero__url {
+  margin-left: 12px; flex: 1; max-width: 360px; height: 20px; padding: 0 12px; border-radius: 10px;
+  background: #1a1a20; color: rgba(255,255,255,.55); font-family: var(--font-mono); font-size: 11px; line-height: 20px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hero__screen { position: relative; aspect-ratio: 16 / 10; }
+.hero__slide { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
+.hero__slide.is-on { opacity: 1; pointer-events: auto; }
+.hero__slide img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.hero__slide.is-contain img { object-fit: contain; object-position: center; }
 
 /* ---------- 프로필 + 연혁 ---------- */
 .about {
@@ -292,8 +320,12 @@ main { padding-top: var(--header-h); min-height: 70vh; }
   .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
   .credits { columns: 1; }
-  .hero__arrow { font-size: 34px; padding: 8px 10px; }
-  .hero__cap { bottom: 34px; padding: 12px 16px 14px; }
+  .hero__inner { grid-template-columns: 1fr; gap: 28px; padding: 32px 16px 36px; }
+  .hero__frame { order: -1; border-radius: 8px; }
+  .hero__bar { height: 26px; padding: 0 10px; gap: 5px; }
+  .hero__bar i { width: 8px; height: 8px; }
+  .hero__url { height: 16px; line-height: 16px; font-size: 10px; margin-left: 8px; }
+  .hero__text { gap: 18px; }
   .shots { grid-template-columns: repeat(2, 1fr); }
   .lightbox { padding: 40px 10px; }
   .lightbox__nav { font-size: 40px; }

@@ -35,11 +35,13 @@ const SITE = {
   },
 
   // ---------- 메인 배너 ----------
+  // label: 창 프레임 위쪽 막대에 보이는 글자 (주소나 앱 이름)
+  // fit: "contain" 이면 잘리지 않게 넣고 남는 곳을 bg 색으로 채움 (가로로 긴 캡처용)
   hero: [
-    { image: "images/clipscope-1.webp", project: "clipscope" },
-    { image: "images/kanew-2.webp", project: "kanew" },
-    { image: "images/reclip-1.png", project: "reclip" },
-    { image: "images/ruin-arena.jpg", project: "trace-of-ruin" },
+    { image: "images/clipscope-1.webp", project: "clipscope", label: "echidna08.github.io/clipscope-demo" },
+    { image: "images/kanew-2.webp", project: "kanew", label: "Kanew.exe", fit: "contain", bg: "#fff" },
+    { image: "images/reclip-1.png", project: "reclip", label: "ReClip", fit: "contain", bg: "#121212" },
+    { image: "images/ruin-arena.jpg", project: "trace-of-ruin", label: "TRACE OF RUIN · Unity" },
   ],
 
   // 프로젝트 목록에 보이는 순서 (id). 여기 없는 프로젝트는 맨 뒤에 붙음
