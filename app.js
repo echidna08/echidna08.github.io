@@ -203,7 +203,7 @@
         <p class="card__meta">${esc(p.category)}</p>
         <h1>${esc(p.title)}</h1>
         <p class="detail__sum">${esc(p.summary)}</p>
-        <div class="detail__btns">${btn(p.github, "GitHub")}${btn(p.demo, "Live Demo")}</div>
+        <div class="detail__btns">${btn(p.github, "GitHub")}${btn(p.demo, "Live Demo")}${p.docs ? btn(p.docs.url, esc(p.docs.label)) : ""}</div>
       </header>
       <div class="detail__cover">${
         yt

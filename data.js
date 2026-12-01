@@ -164,6 +164,7 @@ const SITE = {
       youtube: "",
       github: "https://github.com/echidna08/kanew",
       demo: "https://echidna08.github.io/kanew/",
+      docs: { label: "사용 가이드 · 문제 해결 표", url: "https://github.com/echidna08/kanew#문제가-생겼을-때" },
       description: [
         "기사·블로그·Threads 링크를 붙여넣으면 원고 작성, 사진·영상 수집, 템플릿 배치까지 1분 안팎에 끝내고 PNG·MP4로 저장합니다.",
         "사용자 PC에 설치된 Claude Code로 원고를 만들기 때문에 별도 AI 비용 없이 동작합니다.",
@@ -173,6 +174,7 @@ const SITE = {
         "인스타 카드뉴스 템플릿 30여 종, 템플릿 제작 탭과 .cntpl 파일 공유",
         "설치 없는 포터블 exe, 작업 자동 저장과 이어서 하기",
         "Claude Code 설치·로그인·사용량 한도 상태를 진단해 안내하는 화면",
+        "README에 사용 가이드와 문제 해결 표(화면에 보이는 것 · 원인 · 해결) 작성 — 문의 전에 사용자가 혼자 해결할 수 있게",
       ],
       troubles: [],
     },
