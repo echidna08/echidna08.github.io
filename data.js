@@ -20,7 +20,7 @@ const SITE = {
       { label: "KANEW", url: "https://echidna08.github.io/kanew/" },
       { label: "ReClip", url: "https://github.com/echidna08/reclip/releases/latest" },
     ],
-    status: "[구직중] 신입 개발자 · 유료 웹 서비스 7개월 운영 · 공개 배포 앱 2개",
+    status: "[구직중] 신입 개발자 · 유료 웹 서비스 7개월 운영 · 공개 배포 앱 4개",
     intro: [
       "**AI로 기획부터 배포까지 혼자 끝내는 개발자**입니다.",
       "Claude Code 같은 AI 에이전트를 팀원처럼 써서",
@@ -220,8 +220,9 @@ const SITE = {
       image: "images/miyaplayer-2.png",
       screenshots: ["images/miyaplayer-1.png", "images/miyaplayer-2.png"],
       youtube: "",
-      github: "",
+      github: "https://github.com/echidna08/miyaplayer",
       demo: "",
+      docs: { label: "다운로드", url: "https://github.com/echidna08/miyaplayer/releases/latest" },
       description: [
         "늘 쓰던 동영상 플레이어의 광고가 불편해서, 자주 쓰던 기능과 단축키를 기준 삼아 광고 없이 직접 만든 플레이어입니다.",
         "재생 엔진은 mpv를 WPF 창 안에 붙이고 JSON IPC로 제어합니다. 화면·메뉴·설정은 전부 직접 만들었고, 메모리와 창 반응 속도를 수치로 재며 다듬었습니다.",
@@ -261,8 +262,9 @@ const SITE = {
       image: "images/miyarec-2.png",
       screenshots: ["images/miyarec-1.png", "images/miyarec-2.png"],
       youtube: "",
-      github: "",
+      github: "https://github.com/echidna08/miyarec",
       demo: "",
+      docs: { label: "다운로드", url: "https://github.com/echidna08/miyarec/releases/latest" },
       description: [
         "전체 화면 · 영역 · 특정 창을 골라 바로 녹화하는 개인용 화면 녹화기입니다. 대기 중엔 무엇을 녹화할지 크게 보여 주고, 녹화를 시작하면 같은 자리가 타이머가 됩니다.",
         "설치 프로그램과 자동 업데이트까지 붙여서, 고친 뒤 release 스크립트 한 번이면 설치된 앱에 '새 버전이 나왔어요' 알림이 갑니다.",
