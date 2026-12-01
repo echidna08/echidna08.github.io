@@ -1,0 +1,380 @@
+/* =========================================================
+   여기만 고치면 사이트 내용이 바뀝니다.
+   - 이미지: images 폴더에 넣고 "images/파일명.png" 처럼 적기
+   - image 를 비워두면("") 임시 코드창 이미지가 자동으로 들어갑니다
+   - youtube: 시연 영상 주소 (없으면 "")
+   ========================================================= */
+
+const SITE = {
+  title: "MIYA — AI 활용 웹 개발자 포트폴리오",
+  logoText: "MIYA",
+  logoImage: "",
+
+  // ---------- 프로필 ----------
+  profile: {
+    name: "MIYA",
+    role: "AI Workflow Web Developer / Desktop App",
+    links: [
+      { label: "GitHub", url: "https://github.com/echidna08" },
+      { label: "CLIPSCOPE 데모", url: "https://echidna08.github.io/clipscope-demo/" },
+      { label: "KANEW", url: "https://echidna08.github.io/kanew/" },
+      { label: "ReClip", url: "https://github.com/echidna08/reclip/releases/latest" },
+    ],
+    status: "[구직중] 신입 개발자 · 유료 웹 서비스 7개월 운영 · 공개 배포 앱 2개",
+    intro: [
+      "**AI로 기획부터 배포까지 혼자 끝내는 개발자**입니다.",
+      "Claude Code 같은 AI 에이전트를 팀원처럼 써서",
+      "기획, 구현, 배포, 운영까지 직접 가져갑니다.",
+      "AI가 만든 결과를 그대로 믿지 않고,",
+      "**직접 띄워보며 깨지는 곳을 찾아 고치는 것**을 가장 중요하게 생각합니다.",
+      "사용 가이드 · 문제 해결 표 · 협업 가이드처럼",
+      "**다른 사람이 바로 따라 할 수 있게 정리해 전달하는 일**도 꾸준히 해 왔습니다.",
+    ],
+    email: "devmiya78@gmail.com",
+    stack: ["Claude Code", "React", "Vite", "Tailwind", "Flask", "Python", "Electron", "C# / WPF"],
+  },
+
+  // ---------- 메인 배너 ----------
+  hero: [
+    { image: "images/clipscope-1.webp", project: "clipscope" },
+    { image: "images/kanew-2.webp", project: "kanew" },
+    { image: "images/reclip-1.png", project: "reclip" },
+    { image: "images/ruin-arena.jpg", project: "trace-of-ruin" },
+  ],
+
+  // 프로젝트 목록에 보이는 순서 (id). 여기 없는 프로젝트는 맨 뒤에 붙음
+  projectOrder: ["clipscope", "kanew", "reclip", "miyaplayer", "miyarec", "trace-of-ruin", "p3r-portfolio"],
+
+  // ---------- 연혁 ----------
+  timeline: [
+    {
+      year: "2026 · 하반기",
+      items: [
+        { text: "miyaRec v1.0.2 — 화면 녹화기 설치판 · 자동 업데이트 (11.26)", highlight: true, url: "#/projects/miyarec" },
+        { text: "MiyaPlayer — 광고 없는 동영상 플레이어 (WPF + mpv)", highlight: true, url: "#/projects/miyaplayer" },
+        { text: "TRACE OF RUIN — Unity 1:1 마법 결투 게임 (팀, 진행 중)", highlight: true, url: "#/projects/trace-of-ruin" },
+        { text: "KANEW v1.0.0 베타 공개 (10.23) → 이튿날 v1.0.5", highlight: true, url: "#/projects/kanew" },
+        { text: "CLIPSCOPE 서비스 종료 (10.22) · 백엔드 없는 데모로 보존", url: "https://echidna08.github.io/clipscope-demo/" },
+        { text: "ReClip v1.0.0 공개 (10.17) → 같은 날 v1.0.2", highlight: true, url: "#/projects/reclip" },
+        { text: "P3R UI 포트폴리오 사이트 · Cloudflare Pages 배포", url: "#/projects/p3r-portfolio" },
+      ],
+    },
+    {
+      year: "2026 · 상반기",
+      items: [
+        { text: "CLIPSCOPE 수집 커버리지 확장 · KR 보드 34개 → 129개" },
+        { text: "VIEWPICK → CLIPSCOPE 리브랜딩 (상표 충돌 확인 후 화면·결제·약관 교체)" },
+        { text: "개인정보처리방침 등 법률 체크리스트 11개 항목 반영" },
+        { text: "CLIPSCOPE — 유튜브 쇼츠 분석 서비스 운영 시작 (03)", highlight: true, url: "#/projects/clipscope" },
+      ],
+    },
+  ],
+
+  // ---------- 프로젝트 ----------
+  projectsPerPage: 8,
+  projectFilters: ["All", "Web", "App", "Game"],
+  projects: [
+    {
+      id: "trace-of-ruin",
+      title: "TRACE OF RUIN",
+      summary: "문양을 그려 싸우는 1대1 마법 결투 게임",
+      category: "Game",
+      period: "2026.10 – 진행 중",
+      team: "2인 팀 · 커밋 408개 중 본인 305개 (약 75%)",
+      role: "클라이언트 · UI · VFX · 맵 · 직업 캐릭터",
+      stack: ["Unity 6", "C#", "URP", "UI Toolkit", "Netcode for GameObjects", "Blender"],
+      image: "images/ruin-1.jpg",
+      screenshots: ["images/ruin-1.jpg", "images/ruin-2.jpg", "images/ruin-3.jpg", "images/ruin-arena.jpg", "images/ruin-4.jpg"],
+      youtube: "",
+      github: "",          // 비공개 저장소
+      demo: "",
+      description: [
+        "마우스로 문양을 그리면 그 모양이 곧 기술이 되는 1:1 마법 결투 게임입니다. 그리는 동안 상대에게는 '그리는 중'만 보이고, 완성되는 순간 공개되는 심리전이 핵심입니다.",
+        "직업마다 고유 자원 하나와 전용 문양 두 개, Q 전용키를 둬서 데이비드(원소술사)·스칼렛(어둠술사)·모건(안개술사)·엘리너(결투술사)·루크(까마귀술사) 등이 서로 다른 축으로 싸우게 설계했습니다.",
+        "GitHub PR 기반으로 협업하며, 브랜치·PR 가이드와 협업 가이드 문서를 직접 작성했습니다.",
+      ],
+      features: [
+        "메인 메뉴 · Esc 메뉴 · 설정 · 결투자 선택 화면 전체를 UI Toolkit으로 재구축 (먹 붓질 화면 전환, 문양 긋기 연출, 패드 조작)",
+        "직업 캐릭터 스킬 구현 — 모건 안개, 엘리너 분신 결투·찌르기, 루크 흉조·깃털 비·까마귀 장례",
+        "맵 제작 — 런던 결투장(관중·조명·건축), 골짜기 열차(물길 침식 지형, 탈선 연출), 접힌 도시",
+        "온라인 대전에서 열차 탈선·결투장 상승 같은 맵 이벤트를 양쪽에 동기화",
+        "VFX 팩 이펙트를 묶음별로 재생해 보는 별도 실행 파일(VFX 뷰어) 제작",
+      ],
+      troubles: [
+        {
+          problem: "에디터에선 멀쩡한 파티클이 빌드에서만 사각형으로 나옴",
+          solution: "에셋 팩 재질이 Built-in 셰이더 값으로 남아 있던 것을 찾아 URP 값으로 다시 저장해 해결",
+        },
+        {
+          problem: "언덕 지형 위에서 결계벽과 바닥 흔적이 공중에 뜨거나 땅에 묻힘",
+          solution: "생성 위치를 지형 높이와 기울기에 맞춰 붙이도록 바꿔 해결",
+        },
+      ],
+    },
+    {
+      id: "clipscope",
+      title: "CLIPSCOPE",
+      summary: "지금 뜨는 쇼츠와 채널을 시간당 증가량으로 찾아주는 유료 분석 서비스",
+      category: "Web",
+      period: "2026.03 – 2026.10",
+      team: "1인 개발",
+      role: "기획 · 프론트엔드 · 백엔드 · 운영",
+      stack: ["React", "Vite", "Tailwind", "shadcn/ui", "Recharts", "Framer Motion", "Flask", "YouTube Data API"],
+      image: "images/clipscope-1.webp",
+      screenshots: ["images/clipscope-1.webp", "images/clipscope-2.webp", "images/clipscope-3.webp"],
+      youtube: "",
+      github: "https://github.com/echidna08/clipscope-demo",
+      demo: "https://echidna08.github.io/clipscope-demo/?view=app&tab=top",
+      description: [
+        "조회수 총량이 아니라 조회수가 증가하는 속도를 분석해, 폭발적으로 크는 쇼츠와 아직 안 알려진 채널을 먼저 보여주는 서비스입니다.",
+        "2026년 10월 22일까지 직접 운영했고, 지금은 마지막 수집 데이터로 만든 데모만 남아 있습니다.",
+      ],
+      features: [
+        "쇼츠 300 보드 — 시간당 증가·가속 배지, 성장 곡선, 14일 날짜별 증가 순위",
+        "한국·일본·미국 3개 시장 보드, 소재 클러스터링으로 키워드 품질 개선",
+        "VPS에서 Flask API와 정기 수집기 운영, 쿼터 안에서 수집 쿼리 로테이션",
+        "결제(Payple) 흐름 설계, 약관·개인정보처리방침·만 14세 고지 반영",
+      ],
+      troubles: [
+        {
+          problem: "선형 외삽 수익 추정이 신작은 과대, 구작은 과소 추정",
+          solution: "멱법칙 감쇠 모델로 바꿔 영상 나이에 따른 증가 둔화를 반영",
+        },
+        {
+          problem: "국가별 보드에 다른 나라 영상이 섞이는 오염",
+          solution: "문자 체계 → 오디오 언어 2단계 판정으로 정리",
+        },
+        {
+          problem: "서비스를 종료하면 결과물을 보여줄 방법이 사라짐",
+          solution: "/api 요청을 가로채고 시계를 고정해 백엔드 없이 도는 데모로 보존",
+        },
+      ],
+    },
+    {
+      id: "kanew",
+      title: "KANEW",
+      summary: "링크 하나로 인스타 카드뉴스를 만드는 Windows 앱",
+      category: "App",
+      period: "2026.10 – 진행 중",
+      team: "1인 개발",
+      role: "기획 · 개발 · 배포 (v1.0.5)",
+      stack: ["Electron", "JavaScript", "HTML Canvas", "Claude Code CLI", "GitHub Releases"],
+      image: "images/kanew-2.webp",
+      screenshots: ["images/kanew-1.webp", "images/kanew-2.webp", "images/kanew-3.webp"],
+      youtube: "",
+      github: "https://github.com/echidna08/kanew",
+      demo: "https://echidna08.github.io/kanew/",
+      description: [
+        "기사·블로그·Threads 링크를 붙여넣으면 원고 작성, 사진·영상 수집, 템플릿 배치까지 1분 안팎에 끝내고 PNG·MP4로 저장합니다.",
+        "사용자 PC에 설치된 Claude Code로 원고를 만들기 때문에 별도 AI 비용 없이 동작합니다.",
+      ],
+      features: [
+        "네이버 블로그·짧은 링크, Threads 본문·답글 영상까지 읽어 카드에 자동 배치",
+        "인스타 카드뉴스 템플릿 30여 종, 템플릿 제작 탭과 .cntpl 파일 공유",
+        "설치 없는 포터블 exe, 작업 자동 저장과 이어서 하기",
+        "Claude Code 설치·로그인·사용량 한도 상태를 진단해 안내하는 화면",
+      ],
+      troubles: [],
+    },
+    {
+      id: "reclip",
+      title: "ReClip",
+      summary: "링크만 붙여넣으면 받는 무료 영상 다운로더 (Windows)",
+      category: "App",
+      period: "2026.10",
+      team: "1인 개발",
+      role: "기획 · 개발 · 배포 (v1.0.2)",
+      stack: ["Python", "pywebview", "yt-dlp", "FFmpeg", "PyInstaller"],
+      image: "images/reclip-1.png",
+      screenshots: ["images/reclip-1.png", "images/reclip-2.png"],
+      youtube: "",
+      github: "https://github.com/echidna08/reclip",
+      demo: "https://github.com/echidna08/reclip/releases/latest",
+      description: [
+        "유튜브·인스타·스레드·틱톡·X 영상을 링크만 붙여넣어 받는 무료 Windows 프로그램입니다. 구간만 잘라 받기와 프리미어 호환 mp4 저장을 지원합니다.",
+      ],
+      features: [
+        "링크와 구간 목록을 통째로 붙여넣으면 입력칸이 자동으로 채워짐",
+        "구간을 여러 개 넣어도 영상은 한 번만 받고 구간마다 파일을 따로 생성",
+        "최대 4K, MP3 추출, 자막(SRT), 재생목록·채널 일괄 받기",
+        "다운로드 엔진 자동 업데이트, FFmpeg는 첫 실행 때 자동 설치",
+      ],
+      troubles: [
+        { problem: "잘못된 저장 경로를 입력하면 앱이 멈춤", solution: "경로 직접 입력 대신 폴더 선택 창 방식으로 바꿔 해결" },
+        { problem: "유튜브 다운로드가 403으로 실패", solution: "yt-dlp 최신화 + 오류 메시지를 한국어로 풀어 안내" },
+      ],
+    },
+    {
+      id: "miyaplayer",
+      title: "MiyaPlayer",
+      summary: "광고 없는 가벼운 Windows 동영상 플레이어",
+      category: "App",
+      period: "2026.11",
+      team: "1인 개발",
+      role: "기획 · 개발 · 디자인",
+      stack: ["C#", "WPF", ".NET 10", "mpv", "Win32 Interop", "ReadyToRun"],
+      image: "images/miyaplayer-2.png",
+      screenshots: ["images/miyaplayer-1.png", "images/miyaplayer-2.png"],
+      youtube: "",
+      github: "",
+      demo: "",
+      description: [
+        "늘 쓰던 동영상 플레이어의 광고가 불편해서, 자주 쓰던 기능과 단축키를 기준 삼아 광고 없이 직접 만든 플레이어입니다.",
+        "재생 엔진은 mpv를 WPF 창 안에 붙이고 JSON IPC로 제어합니다. 화면·메뉴·설정은 전부 직접 만들었고, 메모리와 창 반응 속도를 수치로 재며 다듬었습니다.",
+      ],
+      features: [
+        "mpv를 --wid로 WPF 창에 임베드, named pipe JSON IPC로 재생·속성 제어",
+        "익숙한 기본 단축키 체계 — 메뉴와 환경 설정이 단축키 목록 하나에서 자동 생성",
+        "오디오 이퀄라이저 · 음량 평준화 · 피치, 영상 반전 · 선명하게 · 노이즈 제거 · 360° 보기, A-B 구간 반복, 화면 캡처",
+        "한 번만 실행 + 이미 켜진 창으로 파일 전달, Windows '연결 프로그램' 등록",
+        "720p 재생 중 UI 메모리 5.5MB",
+        "글자 대비 · 키보드 포커스 표시 · 간격 규칙 기준으로 화면 전체를 점검하고, 지적된 항목을 모두 고침",
+      ],
+      troubles: [
+        {
+          problem: "창 크기를 조절할 때 한 단계에 12~14ms씩 걸려 버벅임",
+          solution: "직접 그린 제목 표시줄과 GPU 렌더링 대신 기본 제목 표시줄 + 소프트웨어 렌더링으로 바꿔 4~5ms로 단축",
+        },
+        {
+          problem: "oCam으로 녹화한 영상이 두 프레임만 보이고 멈춤",
+          solution: "d3d11va 디코더가 해당 형식(H.264 VFR 1440p)에서 멈추는 것을 찾아 NVDEC 우선 + 안전한 자동 선택으로 변경",
+        },
+        {
+          problem: "SMI 자막 한글이 깨짐",
+          solution: "자막 기본 인코딩을 CP949로 두고 UTF-8 자막은 그대로 자동 감지되게 처리",
+        },
+      ],
+    },
+    {
+      id: "miyarec",
+      title: "miyaRec",
+      summary: "단축키 하나로 쓰는 가벼운 화면 녹화기 (Windows)",
+      category: "App",
+      period: "2026.11",
+      team: "1인 개발",
+      role: "기획 · 개발 · 디자인 · 배포 (v1.0.2)",
+      stack: ["Python", "pywebview", "FFmpeg", "Windows Graphics Capture", "soundcard"],
+      image: "images/miyarec-2.png",
+      screenshots: ["images/miyarec-1.png", "images/miyarec-2.png"],
+      youtube: "",
+      github: "",
+      demo: "",
+      description: [
+        "전체 화면 · 영역 · 특정 창을 골라 바로 녹화하는 개인용 화면 녹화기입니다. 대기 중엔 무엇을 녹화할지 크게 보여 주고, 녹화를 시작하면 같은 자리가 타이머가 됩니다.",
+        "설치 프로그램과 자동 업데이트까지 붙여서, 고친 뒤 release 스크립트 한 번이면 설치된 앱에 '새 버전이 나왔어요' 알림이 갑니다.",
+      ],
+      features: [
+        "모니터별 전체 화면 / 드래그 영역 / 창 녹화, 녹화 중 빨간 테두리",
+        "시스템 소리 + 마이크 동시 녹음, 각각 볼륨 조절과 실시간 레벨 표시",
+        "GPU 캡처 + 하드웨어 인코딩(NVIDIA · AMD · Intel), 안 되면 CPU 방식으로 자동 전환",
+        "일시정지 · 재개 후 하나의 MP4로 합치기, PNG 캡처, 카운트다운, 자동 정지",
+        "단축키 F9 / Shift+F9 / F10 (변경 가능), 녹화 화면에서 녹화기 창 자동 숨김",
+        "설치판(Setup.exe) · 시작 메뉴 등록 · 5분 주기 업데이트 확인",
+      ],
+      troubles: [
+        {
+          problem: "창 녹화 중 다른 창이 위를 덮으면 그 창까지 같이 찍힘",
+          solution: "ffmpeg 8의 Windows Graphics Capture(gfxcapture)로 고른 창 내용만 녹화. 지원 안 되는 환경은 GDI 방식으로 자동 대체",
+        },
+      ],
+    },
+    {
+      id: "p3r-portfolio",
+      title: "P3R UI Portfolio",
+      summary: "게임 메뉴 UI를 웹으로 옮긴 인터랙티브 포트폴리오",
+      category: "Web",
+      period: "2026.10",
+      team: "1인 개발",
+      role: "기획 · 디자인 · 개발",
+      stack: ["HTML", "CSS clip-path", "WebGL", "Web Audio", "i18n", "Cloudflare Pages"],
+      image: "images/p3r-1.webp",
+      screenshots: ["images/p3r-1.webp", "images/p3r-2.webp", "images/p3r-3.webp"],
+      youtube: "",
+      github: "",
+      demo: "",
+      description: [
+        "게임 일시정지 메뉴 UI를 프레임워크 없이 HTML/CSS/JS로 옮기면서 접근성과 성능을 지키는 실험이었습니다.",
+      ],
+      features: [
+        "회전·겹침 메뉴, 맥동하는 선택 커서, SVG 마스크 글자를 픽셀 단위로 맞춤",
+        "누끼·깊이맵·WebGL로 영상 없이 2.5D 배경",
+        "모든 메뉴 키보드 조작, prefers-reduced-motion 대응, 연출 없는 Simple View",
+        "한국어/영어 콘텐츠 분리(JSON), 효과음 Web Audio 재생",
+      ],
+      troubles: [
+        { problem: "글꼴 파일 때문에 첫 로딩이 무거움 (12.8MB)", solution: "사용 글자만 남기는 서브셋으로 0.4MB까지 축소" },
+      ],
+    },
+  ],
+
+  // ---------- 기술 스택 ----------
+  skills: [
+    {
+      group: "AI 개발",
+      items: [
+        { name: "Claude Code", level: 5, note: "작업을 단계로 쪼개 지시하고, 결과를 직접 띄워 확인하며 반복. 모든 프로젝트를 이 방식으로 완성" },
+        { name: "컨텍스트 설계", level: 4, note: "PRD·README·작업 요약 문서를 먼저 써서 AI가 맥락을 잃지 않게 관리" },
+        { name: "AI 결과 검증", level: 4, note: "브라우저·에디터에서 직접 열어 깨진 곳을 찾고, 원인을 설명해 다시 지시" },
+        { name: "AI 기능 통합", level: 4, note: "사용자 PC의 Claude Code CLI를 앱에서 호출 (KANEW)" },
+      ],
+    },
+    {
+      group: "제품 · 배포",
+      items: [
+        { name: "GitHub Releases", level: 4, note: "버전별 릴리스 노트와 다운로드 배포 (KANEW v1.0.5, ReClip v1.0.2)" },
+        { name: "Electron / PyInstaller", level: 3, note: "설치 없는 포터블 exe 빌드" },
+        { name: "Cloudflare Pages", level: 3, note: "정적 사이트 배포, 글꼴 서브셋 최적화" },
+        { name: "VPS 운영", level: 3, note: "Flask 서비스와 정기 수집기 운영, 환경변수·시크릿 관리" },
+      ],
+    },
+    {
+      group: "웹",
+      items: [
+        { name: "HTML / CSS", level: 3, note: "clip-path·애니메이션 레이아웃" },
+        { name: "React + Vite", level: 3, note: "컴포넌트 구조와 상태 흐름을 읽고 고칠 수 있는 수준" },
+        { name: "Tailwind · shadcn/ui", level: 3, note: "대시보드 UI 구성과 차트(Recharts) 배치" },
+        { name: "WebGL", level: 2, note: "깊이맵 패럴랙스, 물빛 셰이더 (입문)" },
+      ],
+    },
+    {
+      group: "데스크톱 앱",
+      items: [
+        { name: "C# / WPF (.NET 10)", level: 3, note: "MiyaPlayer 화면·설정·단일 실행·파일 연결 등록" },
+        { name: "mpv 임베드 · IPC", level: 3, note: "외부 엔진을 창에 붙이고 named pipe JSON IPC로 제어" },
+        { name: "pywebview", level: 3, note: "HTML 화면 + Python 백엔드 데스크톱 앱 (miyaRec)" },
+        { name: "FFmpeg", level: 3, note: "화면 캡처·하드웨어 인코딩·구간 합치기, 영상 자르기" },
+      ],
+    },
+    {
+      group: "게임",
+      items: [
+        { name: "Unity 6 / C#", level: 3, note: "1:1 결투 게임 클라이언트, 직업 스킬 구현" },
+        { name: "UI Toolkit", level: 3, note: "메인 메뉴·설정·캐릭터 선택 화면 전체 구축" },
+        { name: "Netcode for GameObjects", level: 2, note: "온라인 대전 맵 이벤트 동기화" },
+        { name: "URP · VFX", level: 3, note: "스킬 이펙트, 재질 URP 변환, 조명" },
+      ],
+    },
+    {
+      group: "데이터 · 백엔드",
+      items: [
+        { name: "YouTube Data API", level: 3, note: "쿼터 안에서 수집 쿼리 로테이션, 캐시로 호출 최소화" },
+        { name: "데이터 정제", level: 3, note: "국가별 오염 판정, 소재 클러스터링, 멱법칙 추정 모델" },
+        { name: "Flask", level: 3, note: "API 서버와 관리자 기능" },
+      ],
+    },
+    {
+      group: "미디어 AI",
+      items: [
+        { name: "ComfyUI", level: 3, note: "로컬 GPU 이미지·영상 생성 워크플로우, API 자동화" },
+        { name: "LoRA 학습", level: 3, note: "캐릭터 LoRA 데이터셋 구성과 결과 비교" },
+        { name: "Remotion", level: 3, note: "코드로 쇼츠 영상 렌더링 (3D·자막·내레이션)" },
+      ],
+    },
+  ],
+
+  social: {
+    github: "https://github.com/echidna08",
+    blog: "",
+    linkedin: "",
+  },
+};
