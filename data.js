@@ -20,7 +20,7 @@ const SITE = {
       { label: "KANEW", url: "https://echidna08.github.io/kanew/" },
       { label: "ReClip", url: "https://github.com/echidna08/reclip/releases/latest" },
     ],
-    status: "[구직중] 신입 개발자 · 유료 웹 서비스 7개월 운영 · 공개 배포 앱 4개",
+    status: "[구직중] 신입 개발자 · 유료 웹 서비스 7개월 운영 · 공개 배포 앱 5개",
     intro: [
       "**AI로 기획부터 배포까지 혼자 끝내는 개발자**입니다.",
       "Claude Code 같은 AI 에이전트를 팀원처럼 써서",
@@ -39,6 +39,7 @@ const SITE = {
   // fit: "contain" 이면 잘리지 않게 넣고 남는 곳을 bg 색으로 채움 (가로로 긴 캡처용)
   hero: [
     { image: "images/clipscope-1.webp", project: "clipscope", label: "echidna08.github.io/clipscope-demo" },
+    { image: "images/threads-1.png", project: "threads-tool", label: "스레드 추출기 · Chrome 확장" },
     { image: "images/kanew-2.webp", project: "kanew", label: "Kanew.exe", fit: "contain", bg: "#fff" },
     { image: "images/reclip-1.png", project: "reclip", label: "ReClip", fit: "contain", bg: "#121212" },
     { image: "images/miyaplayer-2.png", project: "miyaplayer", label: "MiyaPlayer", fit: "contain", bg: "#0e0f12" },
@@ -47,7 +48,7 @@ const SITE = {
   ],
 
   // 프로젝트 목록에 보이는 순서 (id). 여기 없는 프로젝트는 맨 뒤에 붙음
-  projectOrder: ["clipscope", "kanew", "reclip", "miyaplayer", "miyarec", "trace-of-ruin", "p3r-portfolio"],
+  projectOrder: ["clipscope", "threads-tool", "kanew", "reclip", "miyaplayer", "miyarec", "trace-of-ruin", "p3r-portfolio"],
 
   // ---------- 연혁 ----------
   timeline: [
@@ -60,6 +61,7 @@ const SITE = {
         { text: "KANEW v1.0.0 베타 공개 (10.23) → 이튿날 v1.0.5", highlight: true, url: "#/projects/kanew" },
         { text: "CLIPSCOPE 서비스 종료 (10.22) · 백엔드 없는 데모로 보존", url: "https://echidna08.github.io/clipscope-demo/" },
         { text: "ReClip v1.0.0 공개 (10.17) → 같은 날 v1.0.2", highlight: true, url: "#/projects/reclip" },
+        { text: "스레드 추출기 — 크롬 웹스토어 공개 (10.09) · 유료 이용권 판매", highlight: true, url: "#/projects/threads-tool" },
         { text: "P3R UI 포트폴리오 사이트 · Cloudflare Pages 배포", url: "#/projects/p3r-portfolio" },
       ],
     },
@@ -151,6 +153,49 @@ const SITE = {
         {
           problem: "서비스를 종료하면 결과물을 보여줄 방법이 사라짐",
           solution: "/api 요청을 가로채고 시계를 고정해 백엔드 없이 도는 데모로 보존",
+        },
+      ],
+    },
+    {
+      id: "threads-tool",
+      title: "스레드 추출기",
+      summary: "스레드 팔로워·게시물·답글을 모아 엑셀로 내보내는 유료 크롬 확장",
+      category: "Web",
+      period: "2026.10 – 진행 중",
+      team: "1인 개발",
+      role: "기획 · 개발 · 디자인 · 출시 · 판매",
+      stack: ["Chrome Extension (MV3)", "WXT", "React 19", "TypeScript", "Tailwind v4", "shadcn/ui", "IndexedDB (Dexie)", "ExcelJS", "Supabase Auth"],
+      image: "images/threads-1.png",
+      screenshots: ["images/threads-1.png", "images/threads-2.png", "images/threads-3.png", "images/threads-4.png"],
+      youtube: "",
+      github: "",
+      demo: "https://echidna08.github.io/threads-tool-site/",
+      docs: { label: "크롬 웹스토어", url: "https://chromewebstore.google.com/detail/khnagfmboloejibgelaknfappkgccohb" },
+      description: [
+        "스레드(Threads)에서 보고 있는 팔로워·팔로잉·게시물·답글·좋아요·검색 결과 목록을 자동으로 스크롤하며 모아 CSV·엑셀·JSON으로 내보내는 크롬 확장입니다.",
+        "2026년 10월 9일 크롬 웹스토어에 공개했고, 무료(내보내기 일부 가림)와 월 9,900원 · 평생 20,000원 이용권으로 판매하고 있습니다. 모은 데이터는 사용자 브라우저 안에만 저장되고 서버로 보내지 않습니다.",
+        "같은 코드에서 플랫폼별 수집기만 바꿔 인스타그램용 '인스타 추출기'도 함께 빌드합니다.",
+      ],
+      features: [
+        "팔로워 · 팔로잉 · 게시물 · 답글 · 좋아요/리포스트한 사람 · 인용 · 검색 결과 수집, 사람 속도로 자동 스크롤",
+        "리드 찾기 — 소개글·연락처·팔로워 수로 점수를 매겨 셀러·협업 가능 계정만 추림",
+        "반응 리포트 — 요일×시간대 반응 지도, 첫 줄 패턴별 반응 배수, 잘 된 글을 ChatGPT·Claude로 넘기기",
+        "참여자 추첨 · 계정 비교(팔로워 교집합·차집합) · 여러 계정 주소를 붙여 넣어 한 번에 수집",
+        "페이지 감시 — chrome.alarms로 주기적으로 다시 모아 새 팔로워·언팔로를 알림",
+        "카카오·구글 로그인(Supabase)으로 이용권 적용 — 확장을 지웠다 깔거나 다른 PC여도 로그인만 하면 복원",
+      ],
+      troubles: [
+        {
+          problem: "스레드 내부 GraphQL 쿼리 이름에 맞춰 수집 코드를 짜면, 스레드가 이름을 바꾸는 순간 수집이 깨질 수 있음",
+          solution: "페이지의 fetch/XHR 응답을 가로챈 뒤 쿼리 이름 대신 JSON 구조를 일반 탐색해 사용자·게시물 모양의 객체를 찾도록 바꿔, 쿼리 이름과 무관하게 동작",
+        },
+        {
+          problem: "목록 응답에는 게시물 조회수가 들어 있지 않음",
+          solution: "글 페이지 HTML에만 조회수(impression_count)가 실려 오는 것을 찾아, Accept: text/html로 글 페이지를 하나씩 받아 표에 채우는 '조회수 채우기' 기능 추가",
+        },
+        {
+          problem: "결제한 사용자가 확장을 다시 설치하거나 다른 PC에서 쓰면 이용권이 사라짐",
+          solution: "라이선스 키 대신 결제한 이메일로 로그인하면 서버의 이용권 표를 확인해 자동으로 켜지게 하고, 제어판을 열 때와 결제 탭에서 돌아올 때 다시 확인",
         },
       ],
     },
