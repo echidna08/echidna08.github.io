@@ -20,7 +20,7 @@ const SITE = {
       { label: "KANEW", url: "https://echidna08.github.io/kanew/" },
       { label: "ReClip", url: "https://github.com/echidna08/reclip/releases/latest" },
     ],
-    status: "[구직중] 신입 개발자 · 유료 웹 서비스 7개월 운영 · 공개 배포 앱 5개",
+    status: "[구직중] 신입 개발자 · 웹 서비스 7개월 운영 · 공개 배포 앱 5개",
     intro: [
       "**AI로 기획부터 배포까지 혼자 끝내는 개발자**입니다.",
       "Claude Code 같은 AI 에이전트를 팀원처럼 써서",
@@ -61,7 +61,7 @@ const SITE = {
         { text: "KANEW v1.0.0 베타 공개 (10.23) → 이튿날 v1.0.5", highlight: true, url: "#/projects/kanew" },
         { text: "CLIPSCOPE 서비스 종료 (10.22) · 백엔드 없는 데모로 보존", url: "https://echidna08.github.io/clipscope-demo/" },
         { text: "ReClip v1.0.0 공개 (10.17) → 같은 날 v1.0.2", highlight: true, url: "#/projects/reclip" },
-        { text: "스레드 추출기 — 크롬 웹스토어 공개 (10.09) · 유료 이용권 판매", highlight: true, url: "#/projects/threads-tool" },
+        { text: "스레드 추출기 — 크롬 웹스토어 공개 (10.09) · 무료 + 유료 이용권", highlight: true, url: "#/projects/threads-tool" },
         { text: "P3R UI 포트폴리오 사이트 · Cloudflare Pages 배포", url: "#/projects/p3r-portfolio" },
       ],
     },
@@ -120,7 +120,7 @@ const SITE = {
     {
       id: "clipscope",
       title: "CLIPSCOPE",
-      summary: "지금 뜨는 쇼츠와 채널을 시간당 증가량으로 찾아주는 유료 분석 서비스",
+      summary: "지금 뜨는 쇼츠와 채널을 시간당 증가량으로 찾아주는 구독형 분석 서비스",
       category: "Web",
       period: "2026.03 – 2026.10",
       team: "1인 개발",
@@ -133,7 +133,7 @@ const SITE = {
       demo: "https://echidna08.github.io/clipscope-demo/?view=app&tab=top",
       description: [
         "조회수 총량이 아니라 조회수가 증가하는 속도를 분석해, 폭발적으로 크는 쇼츠와 아직 안 알려진 채널을 먼저 보여주는 서비스입니다.",
-        "2026년 10월 22일까지 직접 운영했고, 지금은 마지막 수집 데이터로 만든 데모만 남아 있습니다.",
+        "3일 무료 체험 + 월 9,900원 구독 모델로 2026년 10월 22일까지 직접 운영했습니다. 체험 사용자는 있었지만 유료 결제로는 이어지지 못했고, 지금은 마지막 수집 데이터로 만든 데모만 남아 있습니다.",
       ],
       features: [
         "쇼츠 300 보드 — 시간당 증가·가속 배지, 성장 곡선, 14일 날짜별 증가 순위",
@@ -142,6 +142,10 @@ const SITE = {
         "결제(Payple) 흐름 설계, 약관·개인정보처리방침·만 14세 고지 반영",
       ],
       troubles: [
+        {
+          problem: "체험 사용자 대부분이 첫날 이후 돌아오지 않았는데, 핵심 화면을 보고 떠난 건지 로그인에서 포기한 건지 알 수 없음",
+          solution: "랜딩 퍼널(체험 버튼 클릭·로그인 창 이탈)과 로그인 사용자의 화면별 사용 기록을 남기는 계측을 추가 — 개인정보 없이, 실패해도 사용 흐름을 막지 않게",
+        },
         {
           problem: "선형 외삽 수익 추정이 신작은 과대, 구작은 과소 추정",
           solution: "멱법칙 감쇠 모델로 바꿔 영상 나이에 따른 증가 둔화를 반영",
@@ -159,11 +163,11 @@ const SITE = {
     {
       id: "threads-tool",
       title: "스레드 추출기",
-      summary: "스레드 팔로워·게시물·답글을 모아 엑셀로 내보내는 유료 크롬 확장",
+      summary: "스레드 팔로워·게시물·답글을 모아 엑셀로 내보내는 크롬 확장 (무료 + 유료 이용권)",
       category: "Web",
       period: "2026.10 – 진행 중",
       team: "1인 개발",
-      role: "기획 · 개발 · 디자인 · 출시 · 판매",
+      role: "기획 · 개발 · 디자인 · 출시 · 운영",
       stack: ["Chrome Extension (MV3)", "WXT", "React 19", "TypeScript", "Tailwind v4", "shadcn/ui", "IndexedDB (Dexie)", "ExcelJS", "Supabase Auth"],
       image: "images/threads-1.png",
       screenshots: ["images/threads-1.png", "images/threads-2.png", "images/threads-3.png", "images/threads-4.png"],
@@ -173,7 +177,7 @@ const SITE = {
       docs: { label: "크롬 웹스토어", url: "https://chromewebstore.google.com/detail/khnagfmboloejibgelaknfappkgccohb" },
       description: [
         "스레드(Threads)에서 보고 있는 팔로워·팔로잉·게시물·답글·좋아요·검색 결과 목록을 자동으로 스크롤하며 모아 CSV·엑셀·JSON으로 내보내는 크롬 확장입니다.",
-        "2026년 10월 9일 크롬 웹스토어에 공개했고, 무료(내보내기 일부 가림)와 월 9,900원 · 평생 20,000원 이용권으로 판매하고 있습니다. 모은 데이터는 사용자 브라우저 안에만 저장되고 서버로 보내지 않습니다.",
+        "2026년 10월 9일 크롬 웹스토어에 공개했고, 무료(내보내기 일부 가림)와 월 9,900원 · 평생 20,000원 이용권 구조로 내놓았습니다. 모은 데이터는 사용자 브라우저 안에만 저장되고 서버로 보내지 않습니다.",
         "같은 코드에서 플랫폼별 수집기만 바꿔 인스타그램용 '인스타 추출기'도 함께 빌드합니다.",
       ],
       features: [
