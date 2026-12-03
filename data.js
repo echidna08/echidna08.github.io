@@ -60,7 +60,7 @@ const SITE = {
         { text: "TRACE OF RUIN — Unity 1:1 마법 결투 게임 (팀, 진행 중)", highlight: true, url: "#/projects/trace-of-ruin" },
         { text: "KANEW v1.0.0 베타 공개 (10.23) → 이튿날 v1.0.5", highlight: true, url: "#/projects/kanew" },
         { text: "CLIPSCOPE 서비스 종료 (10.22) · 백엔드 없는 데모로 보존", url: "https://echidna08.github.io/clipscope-demo/" },
-        { text: "ReClip v1.0.0 공개 (10.17) → 같은 날 v1.0.2", highlight: true, url: "#/projects/reclip" },
+        { text: "ReClip v1.0.0 공개 (10.17) → 같은 날 v1.0.2 → v1.0.3 (11.18)", highlight: true, url: "#/projects/reclip" },
         { text: "스레드 추출기 — 크롬 웹스토어 공개 (10.09) · 유료 이용권 첫 결제", highlight: true, url: "#/projects/threads-tool" },
         { text: "P3R UI 포트폴리오 사이트 · Cloudflare Pages 배포", url: "#/projects/p3r-portfolio" },
       ],
@@ -108,8 +108,12 @@ const SITE = {
       ],
       troubles: [
         {
+          problem: "결투 중 순간적으로 프레임이 튐",
+          solution: "HUD가 매 프레임 문자열을 새로 만들고 목록을 복사하던 것을 값이 바뀔 때만 갱신하게 바꾸고, 기술 이펙트를 경기 전에 미리 한 번 그려 두는 예열(FxPrewarm) 추가 — 에디터 측정 기준 12ms 넘는 프레임 30 → 18개, 최장 98 → 39ms",
+        },
+        {
           problem: "에디터에선 멀쩡한 파티클이 빌드에서만 사각형으로 나옴",
-          solution: "에셋 팩 재질이 Built-in 셰이더 값으로 남아 있던 것을 찾아 URP 값으로 다시 저장해 해결",
+          solution: "에셋 팩 재질 파일에 HDRP용 블렌드 값이 저장돼 있었음. 에디터는 메모리에서만 고쳐 보여 줬고 빌드는 파일 값을 써서 생긴 차이 → URP 값을 파일에 다시 저장(SetDirty·SaveAssetIfDirty)해 해결",
         },
         {
           problem: "언덕 지형 위에서 결계벽과 바닥 흔적이 공중에 뜨거나 땅에 묻힘",
@@ -229,7 +233,20 @@ const SITE = {
         "Claude Code 설치·로그인·사용량 한도 상태를 진단해 안내하는 화면",
         "README에 사용 가이드와 문제 해결 표(화면에 보이는 것 · 원인 · 해결) 작성 — 문의 전에 사용자가 혼자 해결할 수 있게",
       ],
-      troubles: [],
+      troubles: [
+        {
+          problem: "네이버 블로그 링크를 넣으면 본문이 비어 원고를 못 만듦",
+          solution: "PC 주소는 본문이 iframe 안에 있어 받은 HTML에 글이 없었음 → 모바일 주소로 바꿔 읽고, naver.me 짧은 링크는 리다이렉트를 따라가게 함 (v1.0.2)",
+        },
+        {
+          problem: "Threads 링크에서 다른 사람의 '관련 스레드' 글까지 원고에 섞임",
+          solution: "렌더링한 화면에서 '관련 스레드' 위치보다 위만 읽고, 작성자 글·답글 영상·댓글을 나눠 가져오도록 변경",
+        },
+        {
+          problem: "Claude Code가 영어 오류만 보여 줘 사용자가 무엇을 해야 할지 모름",
+          solution: "로그인·사용량 한도(429)·요금제·서버 혼잡(529/5xx)·네트워크 오류를 구분해 한국어 안내와 다음 행동으로 바꿔 보여 줌 (v1.0.3)",
+        },
+      ],
     },
     {
       id: "reclip",
@@ -238,7 +255,7 @@ const SITE = {
       category: "App",
       period: "2026.10",
       team: "1인 개발",
-      role: "기획 · 개발 · 배포 (v1.0.2)",
+      role: "기획 · 개발 · 배포 (v1.0.3)",
       stack: ["Python", "pywebview", "yt-dlp", "FFmpeg", "PyInstaller"],
       image: "images/reclip-1.png",
       screenshots: ["images/reclip-1.png", "images/reclip-2.png"],
@@ -255,6 +272,10 @@ const SITE = {
         "다운로드 엔진 자동 업데이트, FFmpeg는 첫 실행 때 자동 설치",
       ],
       troubles: [
+        {
+          problem: "켜 둔 채 다운로드 엔진(yt-dlp)이 자동 업데이트되면 X 등에서 'bad local file header'로 다운로드 실패",
+          solution: "실행 중 읽고 있던 zip을 같은 이름으로 덮어쓴 게 원인(zipimport가 처음 연 목차를 기억) → 새 이름으로 받아 두고 다음 실행 때 적용, 쓰는 중인 파일은 지우지 않게 바꿈 (v1.0.3)",
+        },
         { problem: "잘못된 저장 경로를 입력하면 앱이 멈춤", solution: "경로 직접 입력 대신 폴더 선택 창 방식으로 바꿔 해결" },
         { problem: "유튜브 다운로드가 403으로 실패", solution: "yt-dlp 최신화 + 오류 메시지를 한국어로 풀어 안내" },
       ],
@@ -283,17 +304,17 @@ const SITE = {
         "익숙한 기본 단축키 체계 — 메뉴와 환경 설정이 단축키 목록 하나에서 자동 생성",
         "오디오 이퀄라이저 · 음량 평준화 · 피치, 영상 반전 · 선명하게 · 노이즈 제거 · 360° 보기, A-B 구간 반복, 화면 캡처",
         "한 번만 실행 + 이미 켜진 창으로 파일 전달, Windows '연결 프로그램' 등록",
-        "720p 재생 중 UI 메모리 5.5MB",
+        "720p 재생 중 메모리 UI 5.5MB · 재생 엔진 83MB (작업 관리자 기준, 개선 전 전체 225MB → 101MB)",
         "글자 대비 · 키보드 포커스 표시 · 간격 규칙 기준으로 화면 전체를 점검하고, 지적된 항목을 모두 고침",
       ],
       troubles: [
         {
-          problem: "창 크기를 조절할 때 한 단계에 12~14ms씩 걸려 버벅임",
-          solution: "직접 그린 제목 표시줄과 GPU 렌더링 대신 기본 제목 표시줄 + 소프트웨어 렌더링으로 바꿔 4~5ms로 단축",
+          problem: "창 크기를 조절할 때 한 단계에 약 13ms씩 걸려 버벅임",
+          solution: "직접 그린 제목 표시줄과 GPU 렌더링 대신 기본 제목 표시줄 + 소프트웨어 렌더링으로 바꿔 약 5ms로 단축 (같은 날 같은 PC 기준 측정)",
         },
         {
-          problem: "oCam으로 녹화한 영상이 두 프레임만 보이고 멈춤",
-          solution: "d3d11va 디코더가 해당 형식(H.264 VFR 1440p)에서 멈추는 것을 찾아 NVDEC 우선 + 안전한 자동 선택으로 변경",
+          problem: "oCam으로 녹화한 영상이 NVIDIA 그래픽에서 같은 화면만 반복되며 멈춘 것처럼 보임",
+          solution: "원인을 H.264 Baseline(프레임당 slice 약 35개) 영상과 d3d11va 디코더 조합으로 좁힘. 평소엔 메모리가 적은 d3d11va를 쓰고, Lua 스크립트가 Baseline 영상을 감지하면 그 파일만 NVDEC으로 전환",
         },
         {
           problem: "SMI 자막 한글이 깨짐",
@@ -318,7 +339,7 @@ const SITE = {
       docs: { label: "다운로드", url: "https://github.com/echidna08/miyarec/releases/latest" },
       description: [
         "전체 화면 · 영역 · 특정 창을 골라 바로 녹화하는 개인용 화면 녹화기입니다. 대기 중엔 무엇을 녹화할지 크게 보여 주고, 녹화를 시작하면 같은 자리가 타이머가 됩니다.",
-        "설치 프로그램과 자동 업데이트까지 붙여서, 고친 뒤 release 스크립트 한 번이면 설치된 앱에 '새 버전이 나왔어요' 알림이 갑니다.",
+        "설치 프로그램(Setup.exe)을 만들었고, 작업 폴더에서 설치한 판은 고친 뒤 release 스크립트 한 번이면 '새 버전이 나왔어요' 알림이 가도록 했습니다.",
       ],
       features: [
         "모니터별 전체 화면 / 드래그 영역 / 창 녹화, 녹화 중 빨간 테두리",
@@ -326,9 +347,17 @@ const SITE = {
         "GPU 캡처 + 하드웨어 인코딩(NVIDIA · AMD · Intel), 안 되면 CPU 방식으로 자동 전환",
         "일시정지 · 재개 후 하나의 MP4로 합치기, PNG 캡처, 카운트다운, 자동 정지",
         "단축키 F9 / Shift+F9 / F10 (변경 가능), 녹화 화면에서 녹화기 창 자동 숨김",
-        "설치판(Setup.exe) · 시작 메뉴 등록 · 5분 주기 업데이트 확인",
+        "설치판(Setup.exe) · 시작 메뉴 등록, 작업 폴더 설치판은 5분 주기 새 버전 확인",
       ],
       troubles: [
+        {
+          problem: "녹화한 영상에서 소리가 화면보다 80~190ms 빠름 (실측)",
+          solution: "영상의 0초는 ffmpeg가 입력을 연 순간, 소리의 0초는 TCP 연결 순간이라 기준이 달랐음 → ffmpeg 로그의 입력 시작 시점을 재서 그만큼 소리 앞에 무음을 넣어 맞춤",
+        },
+        {
+          problem: "120fps로 설정해도 실제로는 65fps 정도만 나옴",
+          solution: "화면 변화가 적으면 캡처(ddagrab)가 프레임을 덜 보내는 것이 원인 → fps 필터로 고정 프레임레이트를 강제",
+        },
         {
           problem: "창 녹화 중 다른 창이 위를 덮으면 그 창까지 같이 찍힘",
           solution: "ffmpeg 8의 Windows Graphics Capture(gfxcapture)로 고른 창 내용만 녹화. 지원 안 되는 환경은 GDI 방식으로 자동 대체",
@@ -378,7 +407,7 @@ const SITE = {
     {
       group: "제품 · 배포",
       items: [
-        { name: "GitHub Releases", level: 4, note: "버전별 릴리스 노트와 다운로드 배포 (KANEW v1.0.5, ReClip v1.0.2)" },
+        { name: "GitHub Releases", level: 4, note: "버전별 릴리스 노트와 다운로드 배포 (KANEW v1.0.5, ReClip v1.0.3)" },
         { name: "Electron / PyInstaller", level: 3, note: "설치 없는 포터블 exe 빌드" },
         { name: "Cloudflare Pages", level: 3, note: "정적 사이트 배포, 글꼴 서브셋 최적화" },
         { name: "VPS 운영", level: 3, note: "Flask 서비스와 정기 수집기 운영, 환경변수·시크릿 관리" },
