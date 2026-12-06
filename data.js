@@ -61,7 +61,7 @@ const SITE = {
         { text: "KANEW v1.0.0 베타 공개 (10.23) → 이튿날 v1.0.5", highlight: true, url: "#/projects/kanew" },
         { text: "CLIPSCOPE 서비스 종료 (10.22) · 백엔드 없는 데모로 보존", url: "https://echidna08.github.io/clipscope-demo/" },
         { text: "ReClip v1.0.0 공개 (10.17) → 같은 날 v1.0.2 → v1.0.3 (11.18)", highlight: true, url: "#/projects/reclip" },
-        { text: "스레드 추출기 — 크롬 웹스토어 공개 (10.09) · 유료 이용권 첫 결제", highlight: true, url: "#/projects/threads-tool" },
+        { text: "스레드 추출기 — 크롬 웹스토어 공개 (10.09)", highlight: true, url: "#/projects/threads-tool" },
         { text: "P3R UI 포트폴리오 사이트 · Cloudflare Pages 배포", url: "#/projects/p3r-portfolio" },
       ],
     },
@@ -137,7 +137,7 @@ const SITE = {
       demo: "https://echidna08.github.io/clipscope-demo/?view=app&tab=top",
       description: [
         "조회수 총량이 아니라 조회수가 증가하는 속도를 분석해, 폭발적으로 크는 쇼츠와 아직 안 알려진 채널을 먼저 보여주는 서비스입니다.",
-        "3일 무료 체험 + 월 9,900원 구독 모델로 2026년 10월 22일까지 직접 운영했습니다. 체험 발급 35명 중 유료 이용권 2건이 결제됐고, 지금은 마지막 수집 데이터로 만든 데모만 남아 있습니다.",
+        "3일 무료 체험 + 월 9,900원 구독 모델로 2026년 10월 22일까지 직접 운영했습니다. 체험 이용권은 35명이 발급받았고, 지금은 마지막 수집 데이터로 만든 데모만 남아 있습니다.",
       ],
       features: [
         "쇼츠 300 보드 — 시간당 증가·가속 배지, 성장 곡선, 14일 날짜별 증가 순위",
@@ -181,7 +181,7 @@ const SITE = {
       docs: { label: "크롬 웹스토어", url: "https://chromewebstore.google.com/detail/khnagfmboloejibgelaknfappkgccohb" },
       description: [
         "스레드(Threads)에서 보고 있는 팔로워·팔로잉·게시물·답글·좋아요·검색 결과 목록을 자동으로 스크롤하며 모아 CSV·엑셀·JSON으로 내보내는 크롬 확장입니다.",
-        "2026년 10월 9일 크롬 웹스토어에 공개했습니다. 무료(내보내기 일부 가림)와 월 9,900원 · 평생 20,000원 이용권으로 내놓았고, 유료 이용권 1건이 결제됐습니다. 모은 데이터는 사용자 브라우저 안에만 저장되고 서버로 보내지 않습니다.",
+        "2026년 10월 9일 크롬 웹스토어에 공개했습니다. 무료(내보내기 일부 가림)와 월 9,900원 · 평생 20,000원 이용권으로 내놓았습니다. 모은 데이터는 사용자 브라우저 안에만 저장되고 서버로 보내지 않습니다.",
         "같은 코드에서 플랫폼별 수집기만 바꿔 인스타그램용 '인스타 추출기'도 함께 빌드합니다.",
       ],
       features: [
