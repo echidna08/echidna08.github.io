@@ -248,12 +248,21 @@
         </dl>
         <div>
           ${sec("소개", (p.description || []).map((d) => `<p>${esc(d)}</p>`).join(""))}
+          ${sec("제가 한 일", p.myWork?.length ? `<ul class="dash">${p.myWork.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "")}
           ${sec("주요 기능", p.features?.length ? `<ul class="dash">${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "")}
           ${sec(
             "트러블슈팅",
             p.troubles?.length
               ? p.troubles
                   .map((t) => `<div class="trouble"><p><b>문제</b>${esc(t.problem)}</p><p><b>해결</b>${esc(t.solution)}</p></div>`)
+                  .join("")
+              : ""
+          )}
+          ${sec(
+            "지금이라면",
+            p.retro?.length
+              ? p.retro
+                  .map((t) => `<div class="trouble"><p><b>아쉬움</b>${esc(t.problem)}</p><p><b>지금</b>${esc(t.solution)}</p></div>`)
                   .join("")
               : ""
           )}
