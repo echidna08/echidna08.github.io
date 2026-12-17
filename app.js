@@ -252,7 +252,7 @@
             "풀었던 문제",
             p.troubles?.length
               ? p.troubles
-                  .map((t) => `<div class="trouble"><p><b>문제</b>${esc(t.problem)}</p><p><b>해결</b>${esc(t.solution)}</p></div>`)
+                  .map((t) => `<div class="trouble"><p><b>문제</b>${esc(t.problem)}</p>${t.cause ? `<p><b>원인</b>${esc(t.cause)}</p>` : ""}${t.tried ? `<p><b>시도</b>${esc(t.tried)}</p>` : ""}<p><b>해결</b>${esc(t.solution)}</p>${t.why ? `<p><b>이유</b>${esc(t.why)}</p>` : ""}</div>`)
                   .join("")
               : ""
           )}
