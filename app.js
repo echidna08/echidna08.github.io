@@ -258,6 +258,7 @@
           )}
           ${sec("제가 한 일", p.myWork?.length ? `<ul class="dash">${p.myWork.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "")}
           ${sec("주요 기능", p.features?.length ? `<ul class="dash">${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "")}
+          ${sec("다음 할 일", p.next?.length ? `<ul class="dash">${p.next.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "")}
           ${sec(
             "지금이라면",
             p.retro?.length
