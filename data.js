@@ -44,13 +44,14 @@ const SITE = {
   ],
 
   // 프로젝트 목록에 보이는 순서 (id). 여기 없는 프로젝트는 맨 뒤에 붙음
-  projectOrder: ["clipscope", "threads-tool", "kanew", "reclip", "miyaplayer", "miyarec", "trace-of-ruin", "gachita", "p3r-portfolio"],
+  projectOrder: ["clipscope", "threads-tool", "kanew", "vetsono", "reclip", "miyaplayer", "miyarec", "trace-of-ruin", "gachita", "p3r-portfolio"],
 
   // ---------- 연혁 ----------
   timeline: [
     {
       year: "2026 · 하반기",
       items: [
+        { text: "VetSono — 개 CT 기반 가상 초음파 실습 웹앱 공개 (12.05)", highlight: true, url: "#/projects/vetsono" },
         { text: "miyaRec v1.0.2 — 화면 녹화기 설치판 · 자동 업데이트 (11.26)", highlight: true, url: "#/projects/miyarec" },
         { text: "MiyaPlayer — 광고 없는 동영상 플레이어 (WPF + mpv)", highlight: true, url: "#/projects/miyaplayer" },
         { text: "TRACE OF RUIN — Unity 1:1 마법 결투 게임 (팀, 진행 중)", highlight: true, url: "#/projects/trace-of-ruin" },
@@ -82,6 +83,64 @@ const SITE = {
   projectsPerPage: 8,
   projectFilters: ["All", "Web", "App", "Game"],
   projects: [
+    {
+      id: "vetsono",
+      title: "VetSono",
+      summary: "실제 개 CT 위에서 탐촉자를 움직여 보는 가상 초음파 실습 웹앱",
+      category: "Web",
+      period: "2026.12 – 진행 중",
+      team: "2인 · 개발 본인, CT · 초음파 검수 수의사 hoya (영상 전문가 검수는 아님)",
+      role: "기획 · 방향 결정 · 개발 · 배포 (코드 작성은 Claude Code, 의학 검수는 수의사 hoya)",
+      myWork: [
+        "구현: Claude Code(AI 에이전트)가 코드를 작성하고, 저는 아래 판단과 검증을 맡았습니다.",
+        "협업: CT와 초음파 화면은 수의사 hoya가 검수했습니다. 수의영상 전문가의 검수는 아직 받지 않았습니다. 저는 hoya의 지적을 재현해 원인을 찾고 고치는 일을 했습니다.",
+        "방향: 폴리곤 모델이 실제 영상과 달라 보여, CT 원본 값을 그대로 그리는 볼륨 렌더링으로 바꾸기로 정했습니다.",
+        "검수 반영 ①: hoya가 실제 신장 초음파 사진과 우리 화면을 나란히 놓고 '신장이 과녁처럼 나온다'고 짚었습니다. 저는 원인이 신장 속을 규칙으로 채운 데이터임을 찾아 해부학에 맞게 다시 나누게 했습니다.",
+        "검수 반영 ②: hoya가 짚은 '탐촉자 회전이 90도에서 멈춘다'는 문제를 받아, 회전은 끝없이 돌고 틸트 · 로킹은 80도까지 되게 고쳤습니다.",
+        "원칙: 장기의 크기 · 위치 · 겉모양은 CT 그대로 두고 속 구조만 정상 해부에 맞춘다는 기준을 정했고, 모식으로 그린 부분은 문서에 구분해 적게 했습니다.",
+        "가입 흐름: 제품을 보기 전에 로그인부터 요구하던 것을, 공개 CT 케이스는 바로 써 보게 하는 구성으로 바꾸기로 정했습니다.",
+      ],
+      stack: ["Claude Code", "Three.js", "WebGL2 · GLSL", "Cloudflare Workers", "Google OAuth", "Python (CT 전처리)"],
+      image: "images/vetsono-1.jpg",
+      screenshots: ["images/vetsono-1.jpg", "images/vetsono-2.jpg", "images/vetsono-3.jpg"],
+      youtube: "",
+      github: "",          // 비공개 저장소
+      demo: "https://vetsono.devmiya78.workers.dev/",
+      description: [
+        "수의대 영상 실습은 기계 한 대를 여럿이 나눠 써서 탐촉자를 직접 잡아 볼 시간이 짧습니다. VetSono는 실제 개 CT 위에서 탐촉자를 원하는 만큼 움직이며 그 자리의 초음파 영상과 같은 평면의 CT를 나란히 볼 수 있게 한 웹앱입니다.",
+        "설치 없이 브라우저에서 동작합니다. CT는 볼륨 렌더링으로 그리고, 초음파 영상은 CT에서 나눈 조직 지도를 바탕으로 음향 감쇠 · 반사 · 음영 · 스페클을 GPU에서 계산해 합성합니다.",
+        "CT와 초음파 화면은 수의사 hoya가 검수했고, 수의영상 전문가의 검수는 아직 받지 않았습니다. 초음파 영상은 실제 촬영이 아니라 CT에서 합성한 것이며, 교육용이고 진단에 쓸 수 없습니다.",
+      ],
+      features: [
+        "CT 볼륨 렌더링 — 뼈, 조영 혈관, 체표, 폐 등 표시 방식 선택과 단면 잘라 보기",
+        "가상 초음파 — 탐촉자 위치 · 회전 · 틸트 · 로킹, 깊이 · 포커스 · 게인 · 주파수, 영상 정지와 거리 측정, 호흡 · 심박 · 장 연동",
+        "같은 평면의 CT 단면을 초음파 옆에 나란히 표시",
+        "검사 순서 연습 — 간 · 비장 · 신장 · 방광 · 부신 등 표준 단면을 순서대로 찾으면 자동 판정, 몸속을 숨기는 실전 모드",
+        "구글 로그인과 접근 제한 (Cloudflare Workers) — 케이스 데이터는 서버에서 확인한 뒤에만 내려줌",
+      ],
+      troubles: [
+        {
+          problem: "초음파에서 신장이 과녁처럼 동심 띠로 보임 (실제는 수질 피라미드가 따로 놓이고 가운데 신동이 밝음)",
+          solution: "신장이 CT에서 겉모양만 분할되고 속은 '표면에서 몇 mm'라는 규칙으로 채워져 있었음 → 신장마다 장축을 구해 피질 · 수질 피라미드 · 신동을 해부학에 맞게 다시 나눔. 겉모양과 크기는 CT 그대로 유지",
+        },
+        {
+          problem: "탐촉자가 배 위에서 허공에 뜨거나 튐",
+          solution: "CT 침대 조각이 '뼈'로 분할돼 몸 밖에 떠 있었고 마우스 광선이 거기에 먼저 맞았음 → 광선 방향으로 6 mm 넘게 이어지는 몸만 피부로 보게 함. 0.5 mm씩 옮길 때 탐촉자 방향 변화가 평균 13도 · 최대 118도에서 평균 0.5도 · 최대 1.5도로 줄어듦",
+        },
+        {
+          problem: "초음파 창의 버튼을 누르면 탐촉자 고정이 같이 바뀌고, 몸 밖을 누르면 탐촉자가 다시 따라오지 않음",
+          solution: "창 위의 포인터 이벤트가 3D 화면까지 올라가던 것을 막고, 고정은 탐촉자가 몸 위에 있을 때만 걸리게 함",
+        },
+        {
+          problem: "주소만 알면 누구나 CT 데이터 파일을 내려받을 수 있었음",
+          solution: "정적 호스팅 앞에 Worker를 두고 서명한 세션 쿠키를 확인한 뒤에만 파일을 내려주게 함. 위조 · 만료 쿠키, 경로 우회, 외부 주소로 돌려보내기를 포함해 30가지 경우를 검사",
+        },
+      ],
+      retro: [
+        { problem: "부신 · 췌장 · 림프절처럼 CT에서 찾지 못해 해부 규칙으로 그려 넣은 구조가 화면에서는 실제 CT 구조와 구분되지 않음", solution: "모식으로 그린 구조는 화면에서도 표시를 달리하고, 기능을 늘리기 전에 검수부터 받고, 수의영상 전문가의 검수도 따로 받기" },
+        { problem: "처음에 소개 페이지만 공개하고 나머지를 전부 로그인 뒤에 둠", solution: "써 볼 수 있는 케이스를 먼저 열어 두고 로그인은 그 뒤에 요구" },
+      ],
+    },
     {
       id: "trace-of-ruin",
       title: "TRACE OF RUIN",
