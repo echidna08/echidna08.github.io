@@ -105,7 +105,7 @@ const SITE = {
       ],
       stack: ["Hugging Face", "Ostris AI Toolkit", "LoRA", "ComfyUI", "faster-whisper", "YOLO", "FFmpeg", "Python"],
       image: "images/localai-1.jpg",
-      screenshots: ["images/localai-1.jpg", "images/localai-4.jpg", "images/localai-2.jpg", "images/localai-3.jpg"],
+      screenshots: ["images/localai-1.jpg", "images/localai-4.jpg", "images/localai-5.jpg", "images/localai-2.jpg", "images/localai-6.jpg", "images/localai-7.jpg", "images/localai-8.jpg", "images/localai-3.jpg"],
       youtube: "",
       github: "",
       demo: "",
