@@ -45,7 +45,7 @@ const SITE = {
   ],
 
   // 프로젝트 목록에 보이는 순서 (id). 여기 없는 프로젝트는 맨 뒤에 붙음
-  projectOrder: ["clipscope", "threads-tool", "kanew", "vetsono", "linkdrop", "reclip", "miyaplayer", "miyarec", "trace-of-ruin", "gachita", "p3r-portfolio"],
+  projectOrder: ["clipscope", "threads-tool", "kanew", "local-ai", "vetsono", "linkdrop", "reclip", "miyaplayer", "miyarec", "trace-of-ruin", "gachita", "p3r-portfolio"],
 
   // ---------- 연혁 ----------
   timeline: [
@@ -53,13 +53,15 @@ const SITE = {
       year: "2026 · 하반기",
       items: [
         { text: "Linkdrop — 링크 정리 iOS 앱 재디자인 · 출시 전 점검에서 찾은 문제 수정 (12.17)", url: "#/projects/linkdrop" },
-        { text: "VetSono — 개 CT 기반 가상 초음파 실습 웹앱 공개 (12.05)", highlight: true, url: "#/projects/vetsono" },
+        { text: "VetSono — 개 CT 기반 가상 초음파 실습 웹앱 데모 (12.05 · 정식 공개 전)", highlight: true, url: "#/projects/vetsono" },
+        { text: "faster-whisper로 영어 강의 70편 받아쓰기 · 자막 제작 (12.01)", url: "#/projects/local-ai" },
         { text: "miyaRec v1.0.2 — 화면 녹화기 설치판 · 자동 업데이트 (11.26)", highlight: true, url: "#/projects/miyarec" },
         { text: "skill-vfx-craft — 게임 이펙트 제작 방식을 Claude Code 스킬로 정리 (11.26)", url: "#/projects/trace-of-ruin" },
         { text: "MiyaPlayer — 광고 없는 동영상 플레이어 (WPF + mpv)", highlight: true, url: "#/projects/miyaplayer" },
         { text: "TRACE OF RUIN — Unity 1:1 마법 결투 게임 (팀, 진행 중)", highlight: true, url: "#/projects/trace-of-ruin" },
         { text: "KANEW v1.0.0 베타 공개 (10.23) → 이튿날 v1.0.5", highlight: true, url: "#/projects/kanew" },
         { text: "CLIPSCOPE 서비스 종료 (10.22) · 백엔드 없는 데모로 보존", url: "https://echidna08.github.io/clipscope-demo/" },
+        { text: "Z-Image Turbo · FLUX 3 Klein LoRA 학습 (10.19 – 10.22)", url: "#/projects/local-ai" },
         { text: "ReClip v1.0.0 공개 (10.17) → 같은 날 v1.0.2 → v1.0.3 (11.18)", highlight: true, url: "#/projects/reclip" },
         { text: "스레드 추출기 — 크롬 웹스토어 공개 (10.09) · 사용자 82명", highlight: true, url: "#/projects/threads-tool" },
         { text: "P3R UI 포트폴리오 사이트 · Cloudflare Pages 배포", url: "#/projects/p3r-portfolio" },
@@ -84,8 +86,91 @@ const SITE = {
 
   // ---------- 프로젝트 ----------
   projectsPerPage: 8,
-  projectFilters: ["All", "Web", "App", "Game"],
+  projectFilters: ["All", "Web", "App", "Game", "AI"],
   projects: [
+    {
+      id: "local-ai",
+      title: "모델 학습 · 추론 기록",
+      summary: "오픈소스 모델을 개인 PC에서 직접 학습시키고 돌려 본 기록 (LoRA · Whisper · YOLO)",
+      category: "AI",
+      period: "2026.10 – 2026.12",
+      team: "1인 · 개인 PC (RTX 5080 16GB, RAM 32GB, Windows)",
+      role: "데이터 선별 · 결과 비교 · 방향 결정 · 실패 원인 확인 (학습 설정과 실행 스크립트는 AI 코딩 에이전트와 함께 작성)",
+      myWork: [
+        "구현: 학습 설정과 실행 스크립트는 Claude Code 같은 AI 코딩 에이전트와 함께 만들었습니다. 저는 아래 일을 맡았습니다.",
+        "데이터: 학습 사진을 고르고 사진마다 캡션을 달았습니다. 결과를 보고 데이터 구성을 바꿔 다시 학습시켰습니다.",
+        "비교: 500 step마다 체크포인트와 샘플을 남기고, 같은 프롬프트와 같은 시드로 뽑은 결과를 나란히 놓고 쓸 버전을 정했습니다.",
+        "환경: 16GB VRAM에 맞추려고 모델과 텍스트 인코더를 양자화하고 low VRAM 옵션과 gradient checkpointing을 썼습니다.",
+        "운영: 학습과 긴 배치는 Windows 예약 작업으로 돌리고 로그를 파일로 남겨, 중간에 죽어도 이어서 돌릴 수 있게 했습니다.",
+      ],
+      stack: ["Hugging Face", "Ostris AI Toolkit", "LoRA", "ComfyUI", "faster-whisper", "YOLO", "FFmpeg", "Python"],
+      image: "images/localai-1.jpg",
+      screenshots: ["images/localai-1.jpg", "images/localai-2.jpg", "images/localai-3.jpg"],
+      youtube: "",
+      github: "",
+      demo: "",
+      description: [
+        "Hugging Face에서 오픈소스 모델을 받아 개인 PC에서 직접 학습시키고 돌려 본 기록입니다. 서비스가 아니라 실험이고, 아래 숫자는 학습 설정 파일과 학습 로그에서 확인한 값입니다.",
+        "LoRA 파인튜닝: Ostris AI Toolkit으로 Z-Image Turbo, FLUX 3 Klein, MOSS-Image-Base에 인물 LoRA를 학습시켰습니다. 인물의 얼굴이 컷마다 달라지지 않게 하는 것이 목적이었고, Z-Image Turbo는 데이터셋을 20~41장 규모로 네 번 다시 구성하며 네 개 버전(rank 16, 2,000~2,500 step)을 학습했습니다.",
+        "음성 인식: faster-whisper(large-v3-turbo)로 자막이 없는 영어 강의 70편, 약 2,665분을 GPU에서 받아 적어 자막과 한국어 요약본을 만들었습니다. 쇼츠 영상 5편은 small 모델로 한국어 나레이션을 단어 단위로 받아 적어 자막 시간을 맞췄습니다. Whisper 파인튜닝은 아직 해보지 않았습니다.",
+        "추론 환경: ComfyUI를 API 서버로 띄워 스크립트에서 호출했습니다. 돌려 본 모델은 Z-Image Turbo, FLUX 3 Klein, LTX-2.5, SeedVR2, Qwen3.5 9B, Qwen3-VL 4B, Depth-Anything-V2, faster-whisper(base ~ large-v3-turbo)입니다.",
+        "객체 탐지: Google Colab(T4)에서 공개 데이터 Construction-PPE 1,000장으로 YOLO26n을 30 epoch 학습해 검증 mAP50 0.73을 얻었습니다.",
+        "학습에 쓴 사진과 결과 이미지는 인물 사진이라 싣지 않고, 학습 기록과 수치만 정리했습니다.",
+      ],
+      troubles: [
+        {
+          problem: "마지막 체크포인트를 강도 1.0으로 쓰면 정면 클로즈업은 가장 닮지만, 반신 · 전신 · 3/4 컷에서는 LoRA가 과하게 걸림 (Z-Image Turbo v5)",
+          tried: "체크포인트(1,000 · 1,500 · 2,000 step)와 강도(0.7 · 0.8 · 1.0)를 바꿔 가며 같은 프롬프트 · 같은 시드로 3개 장면 24장을 뽑아 비교. 이어서 머리 모양 · 표정 · 소품을 바꾸는 프롬프트 44장으로 지시를 얼마나 잘 따르는지 확인",
+          solution: "1,500 step 체크포인트를 강도 0.8로 쓰는 것을 기본값으로 정함",
+          why: "2,000 step은 '눈 감고 웃기'에서 눈을 뜬 채였고 놀란 표정도 약해져, 표정에서 과적합이 시작된 것으로 봤기 때문. 얼굴이 닮은 정도는 네 설정이 비슷했음",
+        },
+        {
+          problem: "학습한 인물이 얼굴 근처에 손을 올리는 버릇을 보임 (Z-Image Turbo v2)",
+          cause: "학습 사진에 손이 얼굴에 닿은 컷이 여러 장 있었고, 모델이 그것까지 인물의 특징으로 배움",
+          solution: "그런 컷은 손이 안 보이게 잘라 내거나 캡션에 손을 적어, 인물과 따로 배우게 함",
+        },
+        {
+          problem: "새로 구성한 학습 사진의 클로즈업이 거의 다 같은 정면 각도였음 (v4 데이터셋)",
+          cause: "기준 사진 한 장에서 여러 장을 늘리다 보니 기준 사진의 고개 각도가 그대로 따라옴",
+          solution: "옆모습과 3/4 각도 컷으로 바꿔 넣고, 좌우 반전 증강을 켜서 한쪽 방향으로 쏠리지 않게 함",
+          why: "정면만 배우면 옆모습이나 돌아보는 컷에서 얼굴이 유지되지 않기 때문",
+        },
+        {
+          problem: "MOSS-Image-Base 학습이 3,000 step 중 385 step에서 소리 없이 멈춰 있었고, 남은 체크포인트가 없었음",
+          cause: "멈춘 원인은 확인하지 못함. 체크포인트를 500 step마다 남기게 해 두어, 첫 저장 전에 멈추자 아무것도 남지 않았음",
+          solution: "이후 학습은 시작 직후 로그가 계속 올라가는지와 첫 체크포인트가 저장됐는지를 먼저 확인",
+        },
+        {
+          problem: "이미지 생성이 step당 약 2초에서 약 150초로 느려지고, ComfyUI가 오류 로그 없이 한두 장 만에 죽음",
+          cause: "브라우저 같은 다른 앱이 VRAM을 약 3GB 잡고 있었음. 모델 약 11.7GB와 텍스트 인코더 약 7.6GB를 16GB 안에서 번갈아 올리는 구성이라, 조금만 모자라도 메모리를 밖으로 내보내며 느려짐",
+          solution: "실행 전에 GPU를 쓰는 앱을 내리고 시작",
+        },
+        {
+          problem: "faster-whisper가 영상의 소리를 읽다가 오류를 내고, GPU로 돌리면 cuBLAS DLL을 찾지 못해 실패",
+          cause: "설치된 오디오 디코딩 라이브러리가 넘겨준 옵션을 받지 못했고, GPU 실행에 필요한 DLL 경로가 잡혀 있지 않았음",
+          solution: "ffmpeg로 16kHz 모노 wav를 먼저 만들어 배열로 직접 넣고, DLL이 있는 경로를 추가. 그 뒤 한 편씩 돌리던 것을 배치 추론(batch 16)으로 바꿔 70편을 약 40분에 처리",
+        },
+        {
+          problem: "강의 70편 자막 작업이 중간에 죽음",
+          cause: "예약 작업으로 띄운 콘솔 창이 닫히면서 프로세스가 같이 종료됨 (로그에 창 닫힘 이벤트가 남아 있었음)",
+          solution: "창 없이 실행되게 바꾸고, 끝난 파일은 건너뛰게 해 이어서 돌림. 70편 모두 완료",
+        },
+        {
+          problem: "쇼츠 자막에서 제품명 같은 고유명사가 틀리게 적히고, 단어 시간이 최대 0.5초가량 어긋나 음성과 자막이 맞지 않음",
+          solution: "영상마다 나오는 용어를 initial_prompt에 넣어 인식되게 하고, ffmpeg 무음 구간 검출로 실제로 끊기는 지점을 구해 문장 경계를 다시 잡음",
+        },
+        {
+          problem: "옷감 질감과 옷에 들어가는 글자는 학습을 더 해도 나아지지 않음",
+          cause: "아직 가려내지 못함. 모델 자체의 한계일 수도 있고, 16GB VRAM에 맞추려고 쓴 양자화와 rank 16 설정 때문일 수도 있음",
+          solution: "풀지 못함. 글자는 프롬프트에서 무지 옷으로 지정해 피하고 있음",
+        },
+      ],
+      next: [
+        "Whisper 파인튜닝은 아직 해보지 않았습니다. 이미지 모델에서 익힌 데이터셋 구성과 체크포인트 비교 방식을 옮겨 해 볼 계획입니다.",
+        "질감과 글자 문제의 원인을 가려내려면, 양자화 없이 또는 rank를 올려 같은 데이터로 다시 학습해 비교해야 합니다.",
+        "LLM 파인튜닝과 서빙은 아직 다뤄보지 않았습니다.",
+      ],
+    },
     {
       id: "vetsono",
       title: "VetSono",
@@ -772,7 +857,9 @@ const SITE = {
       group: "미디어 AI",
       items: [
         { name: "ComfyUI", level: 3, note: "로컬 GPU 이미지·영상 생성 워크플로우, API 자동화" },
-        { name: "LoRA 학습", level: 3, note: "캐릭터 LoRA 데이터셋 구성과 결과 비교" },
+        { name: "LoRA 학습", level: 3, note: "Z-Image Turbo · FLUX 3 Klein 인물 LoRA (Ostris AI Toolkit). 데이터셋을 다시 구성하며 재학습하고, 체크포인트를 같은 프롬프트 · 같은 시드로 비교해 선택" },
+        { name: "faster-whisper", level: 3, note: "영어 강의 70편(약 2,665분)을 GPU 배치 추론으로 받아 적어 자막 · 요약 제작, 쇼츠 자막은 단어별 시간으로 맞춤. 파인튜닝은 아직 해보지 않음" },
+        { name: "YOLO", level: 2, note: "Colab에서 공개 데이터 1,000장으로 안전모 탐지 학습, 검증 mAP50 0.73 (입문)" },
         { name: "Remotion", level: 3, note: "코드로 쇼츠 영상 렌더링 (3D·자막·내레이션)" },
       ],
     },
