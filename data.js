@@ -91,7 +91,7 @@ const SITE = {
     {
       id: "local-ai",
       title: "모델 학습 · 추론 기록",
-      summary: "오픈소스 모델을 개인 PC에서 직접 학습시키고 돌려 본 기록 (LoRA · Whisper · YOLO)",
+      summary: "오픈소스 모델을 개인 PC에서 직접 학습시키고 돌려 본 기록 (LoRA · Whisper)",
       category: "AI",
       period: "2026.10 – 2026.12",
       team: "1인 · 개인 PC (RTX 5080 16GB, RAM 32GB, Windows)",
@@ -103,7 +103,7 @@ const SITE = {
         "환경: 16GB VRAM에 맞추려고 모델과 텍스트 인코더를 양자화하고 low VRAM 옵션과 gradient checkpointing을 썼습니다.",
         "운영: 학습과 긴 배치는 Windows 예약 작업으로 돌리고 로그를 파일로 남겨, 중간에 죽어도 이어서 돌릴 수 있게 했습니다.",
       ],
-      stack: ["Hugging Face", "Ostris AI Toolkit", "LoRA", "ComfyUI", "faster-whisper", "YOLO", "FFmpeg", "Python"],
+      stack: ["Hugging Face", "Ostris AI Toolkit", "LoRA", "ComfyUI", "faster-whisper", "FFmpeg", "Python"],
       image: "images/localai-1.jpg",
       screenshots: ["images/localai-1.jpg", "images/localai-4.jpg", "images/localai-5.jpg", "images/localai-2.jpg", "images/localai-6.jpg", "images/localai-7.jpg", "images/localai-8.jpg", "images/localai-3.jpg"],
       youtube: "",
@@ -114,7 +114,6 @@ const SITE = {
         "LoRA 파인튜닝: Ostris AI Toolkit으로 Z-Image Turbo, FLUX 3 Klein, MOSS-Image-Base에 인물 LoRA를 학습시켰습니다. 인물의 얼굴이 컷마다 달라지지 않게 하는 것이 목적이었고, Z-Image Turbo는 데이터셋을 20~41장 규모로 네 번 다시 구성하며 네 개 버전(rank 16, 2,000~2,500 step)을 학습했습니다.",
         "음성 인식: faster-whisper(large-v3-turbo)로 자막이 없는 영어 강의 70편, 약 2,665분을 GPU에서 받아 적어 자막과 한국어 요약본을 만들었습니다. 쇼츠 영상 5편은 small 모델로 한국어 나레이션을 단어 단위로 받아 적어 자막 시간을 맞췄습니다. Whisper 파인튜닝은 아직 해보지 않았습니다.",
         "추론 환경: ComfyUI를 API 서버로 띄워 스크립트에서 호출했습니다. 돌려 본 모델은 Z-Image Turbo, FLUX 3 Klein, LTX-2.5, SeedVR2, Qwen3.5 9B, Qwen3-VL 4B, Depth-Anything-V2, faster-whisper(base ~ large-v3-turbo)입니다.",
-        "객체 탐지: Google Colab(T4)에서 공개 데이터 Construction-PPE 1,000장으로 YOLO26n을 30 epoch 학습해 검증 mAP50 0.73을 얻었습니다.",
         "아래 유연성 테스트 이미지(v5)의 인물은 실제 사람이 아닙니다. Z-Image Turbo가 LoRA 없이 만든 얼굴 하나를 기준으로 삼고, GPT 이미지 모델과 FLUX 3 Klein으로 같은 얼굴의 사진 36장을 만들어 v5 학습 데이터로 썼습니다. 이미지는 체크포인트(1,000 · 1,500 · 2,000 step)와 강도를 바꿔 가며 같은 프롬프트 10개를 뽑은 것입니다.",
       ],
       troubles: [
@@ -859,7 +858,6 @@ const SITE = {
         { name: "ComfyUI", level: 3, note: "로컬 GPU 이미지·영상 생성 워크플로우, API 자동화" },
         { name: "LoRA 학습", level: 3, note: "Z-Image Turbo · FLUX 3 Klein 인물 LoRA (Ostris AI Toolkit). 데이터셋을 다시 구성하며 재학습하고, 체크포인트를 같은 프롬프트 · 같은 시드로 비교해 선택" },
         { name: "faster-whisper", level: 3, note: "영어 강의 70편(약 2,665분)을 GPU 배치 추론으로 받아 적어 자막 · 요약 제작, 쇼츠 자막은 단어별 시간으로 맞춤. 파인튜닝은 아직 해보지 않음" },
-        { name: "YOLO", level: 2, note: "Colab에서 공개 데이터 1,000장으로 안전모 탐지 학습, 검증 mAP50 0.73 (입문)" },
         { name: "Remotion", level: 3, note: "코드로 쇼츠 영상 렌더링 (3D·자막·내레이션)" },
       ],
     },
