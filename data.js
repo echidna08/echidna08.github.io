@@ -20,7 +20,7 @@ const SITE = {
       { label: "KANEW", url: "https://echidna08.github.io/kanew/" },
       { label: "ReClip", url: "https://github.com/echidna08/reclip/releases/latest" },
     ],
-    status: "[구직중] 신입 웹 개발자 · 쇼츠 분석 서비스 7개월 개발 · 운영 (외부 체험 33명, 결제 1명) · 크롬 확장 사용자 88명",
+    status: "[구직중] 신입 · AI 도구로 기획부터 배포·운영까지 직접 · 쇼츠 분석 서비스 7개월 개발 · 운영 (외부 체험 33명, 결제 1명) · 크롬 확장 사용자 88명",
     intro: [
       "**운영하면서 생긴 문제를 데이터로 찾아 고쳐 온 개발자**입니다.",
       "쇼츠 분석 서비스 CLIPSCOPE를 7개월간 만들고 운영하며",
