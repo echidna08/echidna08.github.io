@@ -45,13 +45,14 @@ const SITE = {
   ],
 
   // 프로젝트 목록에 보이는 순서 (id). 여기 없는 프로젝트는 맨 뒤에 붙음
-  projectOrder: ["clipscope", "threads-tool", "kanew", "local-ai", "vetsono", "linkdrop", "reclip", "miyaplayer", "miyarec", "trace-of-ruin", "gachita", "p3r-portfolio"],
+  projectOrder: ["clipscope", "threads-tool", "kanew", "it-ops-hub", "local-ai", "vetsono", "linkdrop", "reclip", "miyaplayer", "miyarec", "trace-of-ruin", "gachita", "p3r-portfolio"],
 
   // ---------- 연혁 ----------
   timeline: [
     {
       year: "2026 · 하반기",
       items: [
+        { text: "사내 문서 기반 RAG 슬랙봇 어시스턴트 · 가상 회사 문서로 답하고 모르면 담당자에게 넘기는 Slack 봇 (12.25)", highlight: true, url: "#/projects/it-ops-hub" },
         { text: "Linkdrop — 링크 정리 iOS 앱 재디자인 · 출시 전 점검에서 찾은 문제 수정 (12.17)", url: "#/projects/linkdrop" },
         { text: "VetSono — 개 CT 기반 가상 초음파 실습 웹앱 데모 (12.05 · 정식 공개 전)", highlight: true, url: "#/projects/vetsono" },
         { text: "faster-whisper로 영어 강의 70편 받아쓰기 · 자막 제작 (12.01)", url: "#/projects/local-ai" },
@@ -605,6 +606,64 @@ const SITE = {
           solution: "로그인 · 사용량 한도(429) · 요금제 · 서버 혼잡(529/5xx) · 네트워크 오류를 구분해 한국어 안내와 다음 행동으로 바꿔 보여 줌 (v1.0.3)",
           why: "문의하기 전에 사용자가 혼자 해결할 수 있게 하려고. README에도 문제 해결 표(화면에 보이는 것 · 원인 · 해결)를 정리",
         },
+      ],
+    },
+    {
+      id: "it-ops-hub",
+      title: "사내 문서 기반 RAG 슬랙봇 어시스턴트",
+      summary: "사내 문서를 근거로 답하고, 모르면 담당자에게 넘기는 Slack 봇",
+      category: "AI",
+      period: "2026.12",
+      team: "1인 개발 · 가상 회사 데이터로 만든 개인 포트폴리오",
+      role: "기획 · 순서 결정 · 검증 · 답변 채점 (코드 작성은 Claude Code)",
+      myWork: [
+        "구현: 코드는 Claude Code로 작성했습니다. 저는 무엇을 어떤 순서로 만들지 정하고, Slack에서 직접 써 보며 결과를 확인하고, 답변을 채점했습니다.",
+        "평가: 질문 40개(문서에 답이 있는 24개, 일부러 문서에 없는 것을 물은 16개)를 한 번씩 묻고, 답한 내용을 문서와 하나씩 비교해 직접 채점했습니다 (2026.12.25).",
+        "판단: 검색 모델을 multilingual-e5-small에서 bge-m3로 바꿨고, 답변 모델은 비용이 20배 싼 Haiku 5.5 대신 정확도가 높게 나온 Sonnet 5.6을 골랐습니다.",
+        "한계: 직원 역할과 담당자 역할을 혼자 번갈아 해 봤을 뿐, 다른 사람과 같이 써 본 적은 없습니다. 실제 회사에서 운영한 시스템이 아닙니다.",
+      ],
+      stack: ["Python", "Slack Bolt", "Claude API", "PostgreSQL (pgvector)", "FastAPI", "Docker Compose", "OpenProject"],
+      image: "images/itops-2.png",
+      screenshots: ["images/itops-1.png", "images/itops-2.png", "images/itops-3.svg"],
+      youtube: "",
+      github: "https://github.com/echidna08/it-ops-hub",
+      demo: "",
+      docs: { label: "직접 확인한 항목", url: "https://github.com/echidna08/it-ops-hub/blob/main/docs/verification.md" },
+      description: [
+        "Slack으로 IT 문의를 받는 봇입니다. 사내 문서에 답이 있으면 출처를 붙여 답하고, 없으면 담당자에게 티켓을 넘깁니다.",
+        "담당자가 해결한 내용은 문서 초안이 되고, 담당자가 승인하면 다음 답변에 쓰입니다. 문서가 틀리면 그 뒤에 물어보는 사람이 전부 틀린 답을 받기 때문에, AI가 쓴 초안을 바로 반영하지 않고 승인을 거치게 했습니다.",
+        "개인 포트폴리오로 만들었습니다. 회사 이름(한빛정밀)과 문서, 문의는 모두 가상이고 실제 회사와 관련이 없습니다.",
+      ],
+      features: [
+        "문서를 제목 단위로 잘라 DB에 넣고, 질문과 뜻이 가까운 문단 5개를 찾아 Claude에 전달",
+        "답과 함께 어느 문단을 봤는지 번호로 받고, 보낸 적 없는 번호를 대거나 번호가 없으면 그 답을 쓰지 않고 담당자에게 넘김",
+        "담당자가 해결 내용을 적어야 티켓이 닫히고, 그 내용으로 문서 초안을 만들어 승인 후 답변에 사용",
+        "티켓을 업무 관리 도구 OpenProject에도 등록. 보낼 티켓을 DB에 먼저 쌓아 두고 따로 전송 (봇에서 OpenProject로 한 방향)",
+        "조회 전용 관리 포털 (로그인이 없어 조회만 되고, 실행한 컴퓨터에서만 열림)",
+        "질문 40개 평가 (Sonnet 5.6, 2026.12.25): 답이 있는 24개에 모두 답했고, 답이 없는 16개는 지어내지 않고 담당자에게 넘김. 문서가 짧고 질문이 쉬워서 높게 나온 점수이며, 40개 중 35개는 AI 도구로 만든 질문",
+        "자동 테스트 99개 (Slack 전송, Claude 답변, OpenProject 서버는 가짜로 바꿔 실행)",
+      ],
+      troubles: [
+        {
+          problem: "\"비번 까먹었어요\"를 넣으면 \"비밀번호를 잊었을 때\" 문단이 5개 안에 없고, 엉뚱한 \"수상한 링크를 눌렀을 때\"가 1등으로 나옴",
+          cause: "처음 쓴 가벼운 검색 모델(multilingual-e5-small)이 말투가 다른 질문에서 답이 적힌 문단을 놓침",
+          solution: "질문 40개를 만들어 더 큰 모델 bge-m3와 비교. e5-small은 6개 질문에서 답이 적힌 문단을 놓쳤고 bge-m3는 하나도 놓치지 않아 교체",
+        },
+        {
+          problem: "티켓 기능을 직접 써 보니 문의한 쪽에는 \"해결됐습니다\"라는 알림만 옴. 와이파이 비밀번호를 물었는데 어디서 받는지는 여전히 알 수 없었음",
+          solution: "담당자가 해결 내용을 적어야 티켓이 닫히게 변경. 이 해결 내용은 나중에 문서 초안의 재료로 쓰게 됨",
+        },
+        {
+          problem: "티켓이 생기자마자 OpenProject로 보내면, OpenProject가 꺼져 있을 때 그 티켓이 빠짐",
+          cause: "문의한 사람은 접수됐다고 알고 있는데 OpenProject에는 없는 상태가 됨",
+          solution: "보낼 티켓을 먼저 DB에 쌓아 두고 따로 보내게 함. OpenProject를 끈 채로 티켓 하나를 만들고 다른 하나를 해결한 뒤 다시 켜자, 밀린 2건이 중복 없이 반영됨",
+        },
+      ],
+      next: [
+        "AI가 문서 내용을 잘못 옮겨 적으면 잡아내지 못합니다. 지금은 출처로 댄 문단 번호가 실제로 보낸 번호인지만 확인합니다.",
+        "채널에서 봇을 멘션해 부르는 기능은 만들어 뒀지만 실제 Slack에서는 확인하지 못했습니다.",
+        "OpenProject에서 상태를 바꾸거나 내용을 고쳐도 봇 쪽에는 반영되지 않습니다.",
+        "첨부 파일이나 스레드에 이어서 쓴 글은 티켓에 남지 않습니다.",
       ],
     },
     {
