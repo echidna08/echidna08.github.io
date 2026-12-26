@@ -622,7 +622,7 @@ const SITE = {
         "판단: 검색 모델을 multilingual-e5-small에서 bge-m3로 바꿨고, 답변 모델은 비용이 20배 싼 Haiku 5.5 대신 정확도가 높게 나온 Sonnet 5.6을 골랐습니다.",
         "한계: 직원 역할과 담당자 역할을 혼자 번갈아 해 봤을 뿐, 다른 사람과 같이 써 본 적은 없습니다. 실제 회사에서 운영한 시스템이 아닙니다.",
       ],
-      stack: ["Python", "Slack Bolt", "Claude API", "PostgreSQL (pgvector)", "FastAPI", "Docker Compose", "OpenProject"],
+      stack: ["Python", "Slack Bolt", "LLM (Claude API)", "PostgreSQL (pgvector)", "FastAPI", "Docker Compose", "OpenProject"],
       image: "images/itops-2.png",
       screenshots: ["images/itops-1.png", "images/itops-2.png", "images/itops-3.svg"],
       youtube: "",
